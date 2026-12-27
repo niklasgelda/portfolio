@@ -343,9 +343,11 @@
     }
 
     .bar-fill {
-      height: 100%;
-      background: #d8d8d2;
-    }
+  display: block;
+  height: 100%;
+  background: #d8d8d2;
+}
+
 
     .note {
       margin: 0.8rem 0 0;
@@ -1018,7 +1020,7 @@
       const padL = 38, padR = 14, padT = 14, padB = 26;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
-      const minAlt = -55, maxAlt = 75;
+      const minAlt = -65, maxAlt = 75;
       const xOf = t => padL + ((t - night.start) / (night.end - night.start)) * plotW;
       const yOf = a => padT + ((maxAlt - a) / (maxAlt - minAlt)) * plotH;
 
@@ -1226,7 +1228,7 @@
       const dStart = new Date(night.start);
       const dEnd = new Date(night.end);
       document.getElementById('night-range-label').textContent =
-        `Nacht ${fmtDateShort(dStart)} → ${fmtDateShort(dEnd)}.${y} · ${isLive ? 'Aktuelle Nacht' : 'Vorausblick / Archiv'}`;
+        `Nacht ${fmtDateShort(dStart)} → ${fmtDateShort(dEnd)}${y} · ${isLive ? 'Aktuelle Nacht' : 'Vorausblick / Archiv'}`;
 
       renderLiveTimeBlock(refMs, isLive);
 
@@ -1352,7 +1354,7 @@
         const row = document.createElement('div');
         row.className = 'kv-row';
         const dt = document.createElement('dt'); dt.textContent = s.name;
-        const dd = document.createElement('dd'); dd.textContent = `${fmtDateShort(s.t)}. (${days} d)`;
+        const dd = document.createElement('dd'); dd.textContent = `${fmtDateShort(s.t)} (${days} d)`;
         row.append(dt, dd);
         sList.appendChild(row);
       }
