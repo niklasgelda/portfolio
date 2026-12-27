@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ephemeriden · Weeze – Niklas Gelda</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #0f0f0e;
+      --line: #232320;
+      --line-soft: #181816;
+      --text: #eaeae6;
+      --muted: #8a8a84;
+      --dim: #62625d;
+      --sun: #b39b74;
+      --moon: #d8d8d2;
+      --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: min(100% - 2rem, 860px);
+      margin: 0 auto;
+      padding: 1.75rem 0 4rem;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .top-bar a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .top-bar a:hover { color: var(--text); }
+
+    header {
+      padding: 2rem 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    h1 {
+      margin: 0 0 0.45rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .date-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .date-controls input[type="date"],
+    .date-controls button {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 0.44rem 0.62rem;
+      border-radius: 0;
+      color-scheme: dark;
+    }
+
+    .date-controls button {
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .date-controls button:hover { border-color: #52524c; }
+    .date-controls button.active {
+      border-color: #5a5a53;
+      color: var(--text);
+    }
+
+    .panel {
+      margin-top: 1.25rem;
+      padding: 1.25rem 1.35rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .panel-label {
+      margin: 0 0 1rem;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .grid-2 > .panel { margin-top: 0; }
+
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .stat-strip { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.28rem;
+    }
+
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 1.08rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .stat-sub {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kv-list {
+      margin: 0;
+      display: grid;
+      gap: 0.52rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 0.48rem;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .kv-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .kv-row dt {
+      color: var(--muted);
+      font-size: 0.73rem;
+      flex-shrink: 0;
+    }
+
+    .kv-row dd {
+      margin: 0;
+      text-align: right;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kv-row.highlight dd {
+      color: #ffffff;
+    }
+
+    .sub-heading {
+      margin: 1.15rem 0 0.65rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .moon-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .moon-summary {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .moon-summary span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.chart {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: var(--mono);
+    }
+
+    .legend {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 2px;
+    }
+
+    .swatch-box {
+      display: inline-block;
+      width: 10px;
+      height: 8px;
+      border: 1px solid #3c3c36;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 400;
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 0 0.75rem 0.6rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th.num, td.num { text-align: right; }
+
+    td {
+      padding: 0.56rem 0.75rem 0.56rem 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    tbody tr:hover { background: #151513; }
+    tbody tr.active-row { background: #181815; }
+    tbody tr.active-row td:first-child { color: #ffffff; }
+
+    .bar-track {
+      width: 84px;
+      height: 4px;
+      background: #1b1b18;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #d8d8d2;
+    }
+
+    .note {
+      margin: 0.8rem 0 0;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="top-bar" aria-label="Navigation">
+      <a href="/">&larr; niklas-gelda.de</a>
+      <span>Weeze (~51,63° N, 6,20° O) · Lokal berechnet</span>
+    </nav>
+
+    <header>
+      <div>
+        <h1>Ephemeriden · Weeze</h1>
+        <p class="subtitle" id="night-range-label">Nacht —</p>
+      </div>
+      <div class="date-controls" aria-label="Datumswähler">
+        <button type="button" id="btn-prev" title="Vorherige Nacht">&larr;</button>
+        <input type="date" id="date-input" aria-label="Datum wählen">
+        <button type="button" id="btn-next" title="Nächste Nacht">&rarr;</button>
+        <button type="button" id="btn-today" class="active">Heute</button>
+      </div>
+    </header>
+
+    <!-- 1. Zeit & Bezugssysteme (ohne LST) -->
+    <section class="panel" aria-label="Zeit und Bezugssysteme">
+      <div class="panel-label">
+        <span>Zeit &amp; Bezugssysteme</span>
+        <span id="sky-status">—</span>
+      </div>
+      <div class="stat-strip">
+        <div>
+          <div class="stat-label" id="lbl-local">Ortszeit</div>
+          <div class="stat-value" id="val-local">--:--:--</div>
+          <div class="stat-sub" id="val-date">—</div>
+        </div>
+        <div>
+          <div class="stat-label">UTC</div>
+          <div class="stat-value" id="val-utc">--:--:--</div>
+          <div class="stat-sub" id="val-mode">Live</div>
+        </div>
+        <div>
+          <div class="stat-label">Julianisches Datum</div>
+          <div class="stat-value" id="val-mjd">MJD —</div>
+          <div class="stat-sub" id="val-jd">JD —</div>
+        </div>
+        <div>
+          <div class="stat-label">Wahre Ortszeit</div>
+          <div class="stat-value" id="val-offset">—</div>
+          <div class="stat-sub" id="val-eot">Zeitgleichung —</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dämmerung / Nacht & Mond -->
+    <div class="grid-2">
+      <section class="panel" aria-label="Dämmerung und Nachtfenster">
+        <h2 class="panel-label">
+          <span>Dämmerung &amp; Nacht</span>
+          <span id="sun-alt-now">—</span>
+        </h2>
+        <dl class="kv-list">
+          <div class="kv-row"><dt>Sonnenuntergang</dt><dd id="t-sunset">—</dd></div>
+          <div class="kv-row"><dt>Zivile Nacht (−6°)</dt><dd id="t-civil">—</dd></div>
+          <div class="kv-row"><dt>Nautische Nacht (−12°)</dt><dd id="t-naut">—</dd></div>
+          <div class="kv-row"><dt>Astron. Nacht (−18°)</dt><dd id="t-astro">—</dd></div>
+          <div class="kv-row"><dt>Mitte der Nacht (Nadir)</dt><dd id="t-midnight">—</dd></div>
+          <div class="kv-row"><dt>Sonnenaufgang</dt><dd id="t-sunrise">—</dd></div>
+          <div class="kv-row highlight"><dt>Astron. Nachtdauer</dt><dd id="t-night-len">—</dd></div>
+          <div class="kv-row highlight"><dt>Mondfreies Dunkelfenster</dt><dd id="t-dark-win">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel" aria-label="Monddetails">
+        <h2 class="panel-label">
+          <span>Mond</span>
+          <span id="moon-pos-now">—</span>
+        </h2>
+        <div class="moon-head">
+          <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="19" fill="#141412" stroke="#454540" stroke-width="1"/>
+            <path id="moon-lit" fill="#d8d8d2" d=""/>
+          </svg>
+          <div class="moon-summary">
+            <strong id="moon-pct">—</strong>
+            <span id="moon-phase-name">—</span>
+          </div>
+        </div>
+        <dl class="kv-list">
+          <div class="kv-row"><dt>Mondalter / Elongation</dt><dd id="moon-age">—</dd></div>
+          <div class="kv-row"><dt>Aufgang / Untergang</dt><dd id="moon-riseset">—</dd></div>
+          <div class="kv-row"><dt>Kulmination (Max. Höhe)</dt><dd id="moon-culm">—</dd></div>
+          <div class="kv-row"><dt>Entfernung / Ø scheinbar</dt><dd id="moon-dist">—</dd></div>
+        </dl>
+        <div class="sub-heading">Nächste Hauptphasen</div>
+        <dl class="kv-list" id="moon-phases-list"></dl>
+      </section>
+    </div>
+
+    <!-- 3. 24-Stunden-Höhenkurve -->
+    <section class="panel" aria-label="24-Stunden-Höhenkurve">
+      <div class="panel-label">
+        <span>24-Stunden-Höhenverlauf (12:00 – 12:00)</span>
+        <span>Sonne &amp; Mond</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="alt-chart" class="chart" viewBox="0 0 760 230" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--sun)"></span>Sonne</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--moon)"></span>Mond</span>
+        <span class="legend-item"><span class="swatch-box" style="background:#161613"></span>Zivil (−6°)</span>
+        <span class="legend-item"><span class="swatch-box" style="background:#11110f"></span>Nautisch (−12°)</span>
+        <span class="legend-item"><span class="swatch-box" style="background:#070707"></span>Astron. (−18°)</span>
+        <span class="legend-item"><span class="swatch" style="background:#eaeae6;height:4px"></span>Mondfrei</span>
+      </div>
+    </section>
+
+    <!-- 4. Jahreslauf & Geometrie der Sonne (ohne Erde-Sonne-Abstand) -->
+    <section class="panel" aria-label="Jahreslauf und Geometrie der Sonne">
+      <div class="panel-label">
+        <span>Jahreslauf &amp; Sonnengeometrie</span>
+        <span id="year-label">—</span>
+      </div>
+      <div class="grid-2" style="margin-top:0">
+        <div>
+          <dl class="kv-list">
+            <div class="kv-row"><dt>Änderung zur Vornacht</dt><dd id="delta-prev">—</dd></div>
+            <div class="kv-row"><dt>Änderung zur Folgenacht</dt><dd id="delta-next">—</dd></div>
+            <div class="kv-row"><dt>Minimale Sonnenhöhe</dt><dd id="sun-min-alt">—</dd></div>
+            <div class="kv-row"><dt>„Weiße Nächte“ (−18°)</dt><dd id="white-nights">—</dd></div>
+          </dl>
+        </div>
+        <div>
+          <dl class="kv-list" id="seasons-list"></dl>
+        </div>
+      </div>
+
+      <div class="sub-heading">Jahreskurve der Nachtdauer (Weeze, 51,63° N)</div>
+      <div class="chart-wrap">
+        <svg id="year-chart" class="chart" viewBox="0 0 760 165" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#eaeae6"></span>Astronomische Nacht (&lt; −18°)</span>
+        <span class="legend-item"><span class="swatch" style="background:#6d6d67"></span>Nautische Nacht (&lt; −12°)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--sun)"></span>Gewähltes Datum</span>
+      </div>
+    </section>
+
+    <!-- 5. 14-Tage-Vorschau -->
+    <section class="panel" aria-label="14-Tage-Vorschau mondfreie Nachtstunden">
+      <div class="panel-label">
+        <span>14-Tage-Vorschau · Mondfreie Nachtstunden</span>
+        <span>Zeile klicken für Tagesansicht</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nacht</th>
+              <th class="num">Mond</th>
+              <th class="num">Astron. Nacht</th>
+              <th>Mondfreies Fenster</th>
+              <th class="num">Dauer</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="forecast-body"></tbody>
+        </table>
+      </div>
+      <p class="note">
+        Rein kalendarisch berechnet (Sonne &lt; −18° und Mond &lt; 0°). Keine Wetterdaten.
+      </p>
+    </section>
+
+    <footer>
+      Standort: Weeze (~51,627° N, 6,197° O) · Zeitzone: Europe/Berlin (MEZ/MESZ).<br>
+      Alle Werte werden vollständig lokal im Browser über vereinfachte astronomische Ephemeriden berechnet (typische Genauigkeit: wenige Minuten).
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const LAT = 51.627;
+    const LON = 6.197;
+    const TZ = 'Europe/Berlin';
+    const RAD = Math.PI / 180;
+    const DEG = 180 / Math.PI;
+
+    let selectedDateStr = null; // YYYY-MM-DD (Starttag der Nacht 12:00 -> +1d 12:00)
+    let cachedNightKey = null;
+    let cachedNight = null;
+    let lastChartMinute = -1;
+
+    const norm360 = x => ((x % 360) + 360) % 360;
+    const norm180 = x => ((x + 540) % 360) - 180;
+    const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+    function getBerlinParts(utcMs) {
+      const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: TZ,
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hourCycle: 'h23'
+      });
+      const out = {};
+      for (const p of fmt.formatToParts(new Date(utcMs))) {
+        if (p.type !== 'literal') out[p.type] = Number(p.value);
+      }
+      return out;
+    }
+
+    function getBerlinOffsetMs(utcMs) {
+      const p = getBerlinParts(utcMs);
+      const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+      return asUtc - Math.floor(utcMs / 1000) * 1000;
+    }
+
+    function getLocalNoonMs(y, m, d) {
+      const guess = Date.UTC(y, m - 1, d, 12, 0, 0);
+      let t = guess - getBerlinOffsetMs(guess);
+      return guess - getBerlinOffsetMs(t);
+    }
+
+    function toDateStr(y, m, d) {
+      return `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function parseDateStr(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return { y, m, d };
+    }
+
+    function shiftDateStr(str, deltaDays) {
+      const { y, m, d } = parseDateStr(str);
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays, 12, 0, 0));
+      return toDateStr(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+    }
+
+    function getCurrentActiveNightStr(nowMs = Date.now()) {
+      const p = getBerlinParts(nowMs);
+      const todayStr = toDateStr(p.year, p.month, p.day);
+      return p.hour < 12 ? shiftDateStr(todayStr, -1) : todayStr;
+    }
+
+    function getNightWindowForDate(dateStr) {
+      const { y, m, d } = parseDateStr(dateStr);
+      const next = parseDateStr(shiftDateStr(dateStr, 1));
+      return {
+        start: getLocalNoonMs(y, m, d),
+        end: getLocalNoonMs(next.y, next.m, next.d)
+      };
+    }
+
+    function fmtTime(ms, withSec = false) {
+      return new Intl.DateTimeFormat('de-DE', {
+        timeZone: TZ,
+        hour: '2-digit',
+        minute: '2-digit',
+        ...(withSec ? { second: '2-digit' } : {})
+      }).format(new Date(ms));
+    }
+
+    function fmtDateLong(ms) {
+      return new Intl.DateTimeFormat('de-DE', {
+        timeZone: TZ,
+        weekday: 'short',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      }).format(new Date(ms));
+    }
+
+    function fmtDateShort(ms) {
+      return new Intl.DateTimeFormat('de-DE', {
+        timeZone: TZ,
+        day: '2-digit',
+        month: '2-digit'
+      }).format(new Date(ms));
+    }
+
+    function fmtDateTimeShort(ms) {
+      return new Intl.DateTimeFormat('de-DE', {
+        timeZone: TZ,
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(new Date(ms)) + ' Uhr';
+    }
+
+    function fmtUtc(ms) {
+      const d = new Date(ms);
+      return [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()]
+        .map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    function fmtDur(min) {
+      const m = Math.max(0, Math.round(min));
+      const hh = Math.floor(m / 60);
+      const mm = m % 60;
+      return `${hh} h ${String(mm).padStart(2, '0')} min`;
+    }
+
+    function fmtSignedMin(min) {
+      const sign = min >= 0 ? '+' : '−';
+      const abs = Math.abs(min);
+      const mm = Math.floor(abs);
+      const ss = Math.round((abs - mm) * 60);
+      if (ss === 60) return `${sign}${mm + 1}:00 min`;
+      return `${sign}${mm}:${String(ss).padStart(2, '0')} min`;
+    }
+
+    function azToCompass(az) {
+      const dirs = ['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+      return dirs[Math.round(norm360(az) / 22.5) % 16];
+    }
+
+    function getJD(utcMs) {
+      return utcMs / 86400000 + 2440587.5;
+    }
+
+    function getLSTDeg(jd) {
+      const d = jd - 2451545.0;
+      const T = d / 36525.0;
+      const gmst = 280.46061837 + 360.98564736629 * d + 0.000387933 * T * T - (T * T * T) / 38710000;
+      return norm360(gmst + LON);
+    }
+
+    function eqToHor(raDeg, decDeg, lstDeg) {
+      const H = norm180(lstDeg - raDeg) * RAD;
+      const dec = decDeg * RAD;
+      const lat = LAT * RAD;
+      const sinAlt = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(H);
+      const alt = Math.asin(clamp(sinAlt, -1, 1)) * DEG;
+      const y = -Math.sin(H) * Math.cos(dec);
+      const x = Math.sin(dec) * Math.cos(lat) - Math.cos(dec) * Math.sin(lat) * Math.cos(H);
+      const az = norm360(Math.atan2(y, x) * DEG);
+      return { alt, az };
+    }
+
+    function sunData(jd) {
+      const d = jd - 2451545.0;
+      const T = d / 36525.0;
+      const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+      const M = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T) * RAD;
+      const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+              + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+              + 0.000289 * Math.sin(3 * M);
+      const omega = (125.04 - 1934.136 * T) * RAD;
+      const appLon = norm360(L0 + C - 0.00569 - 0.00478 * Math.sin(omega));
+      const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+      const eps = (eps0 + 0.00256 * Math.cos(omega)) * RAD;
+      const lam = appLon * RAD;
+      const ra = norm360(Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)) * DEG);
+      const dec = Math.asin(clamp(Math.sin(eps) * Math.sin(lam), -1, 1)) * DEG;
+      const eotMin = 4 * norm180(L0 - ra);
+      const hor = eqToHor(ra, dec, getLSTDeg(jd));
+      return { lon: appLon, ra, dec, eotMin, ...hor };
+    }
+
+    function moonData(jd) {
+      const d = jd - 2451545.0;
+      const L0 = norm360(218.3164477 + 13.17639648 * d);
+      const M = norm360(134.9633964 + 13.06499295 * d) * RAD;
+      const F = norm360(93.2720950 + 13.22935024 * d) * RAD;
+      const D = norm360(297.8501921 + 12.19074912 * d) * RAD;
+      const Ms = norm360(357.5291092 + 0.98560028 * d) * RAD;
+
+      const lon = norm360(
+        L0 + 6.289 * Math.sin(M)
+           + 1.274 * Math.sin(2 * D - M)
+           + 0.658 * Math.sin(2 * D)
+           + 0.214 * Math.sin(2 * M)
+           - 0.186 * Math.sin(Ms)
+           - 0.114 * Math.sin(2 * F)
+      );
+      const lat = (
+        5.128 * Math.sin(F)
+        + 0.281 * Math.sin(M + F)
+        + 0.278 * Math.sin(M - F)
+        + 0.173 * Math.sin(2 * D - F)
+      ) * RAD;
+
+      const rKm = 385001
+        - 20905 * Math.cos(M)
+        - 3699 * Math.cos(2 * D - M)
+        - 2956 * Math.cos(2 * D)
+        - 570 * Math.cos(2 * M)
+        + 246 * Math.cos(2 * M - 2 * D)
+        - 205 * Math.cos(Ms - 2 * D)
+        - 171 * Math.cos(M + 2 * D)
+        - 152 * Math.cos(M + Ms - 2 * D);
+
+      const parallax = Math.asin(clamp(6378.14 / rKm, -1, 1)) * DEG;
+      const angDiamArcmin = 2 * Math.asin(clamp(1737.4 / rKm, -1, 1)) * DEG * 60;
+
+      const eps = (23.4393 - 0.0000004 * d) * RAD;
+      const lam = lon * RAD;
+      const ra = norm360(Math.atan2(Math.sin(lam) * Math.cos(eps) - Math.tan(lat) * Math.sin(eps), Math.cos(lam)) * DEG);
+      const dec = Math.asin(clamp(Math.sin(lat) * Math.cos(eps) + Math.cos(lat) * Math.sin(eps) * Math.sin(lam), -1, 1)) * DEG;
+      const hor = eqToHor(ra, dec, getLSTDeg(jd));
+      const altTopo = hor.alt - parallax * Math.cos(hor.alt * RAD);
+      return { lon, ra, dec, rKm, angDiamArcmin, az: hor.az, alt: altTopo };
+    }
+
+    function moonIllumination(sun, moon) {
+      const cosPsi = clamp(
+        Math.sin(sun.dec * RAD) * Math.sin(moon.dec * RAD) +
+        Math.cos(sun.dec * RAD) * Math.cos(moon.dec * RAD) * Math.cos((moon.ra - sun.ra) * RAD),
+        -1, 1
+      );
+      const elongSep = Math.acos(cosPsi) * DEG;
+      const eclElong = norm360(moon.lon - sun.lon);
+      const pct = ((1 - cosPsi) / 2) * 100;
+      return { pct, elongSep, eclElong };
+    }
+
+    function findMoonPhase(targetElong, refMs, direction = 1) {
+      const step = 6 * 3600000 * direction;
+      const diff = ms => {
+        const jd = getJD(ms);
+        const elong = norm360(moonData(jd).lon - sunData(jd).lon);
+        return norm180(elong - targetElong);
+      };
+      let t0 = refMs;
+      let d0 = diff(t0);
+      for (let i = 0; i < 140; i++) {
+        const t1 = t0 + step;
+        const d1 = diff(t1);
+        const crossed = direction > 0
+          ? (d0 < 0 && d1 >= 0 && (d1 - d0) < 120)
+          : (d1 < 0 && d0 >= 0 && (d0 - d1) < 120);
+        if (crossed) {
+          let a = Math.min(t0, t1), b = Math.max(t0, t1);
+          for (let j = 0; j < 20; j++) {
+            const m = (a + b) / 2;
+            if (diff(m) < 0) a = m; else b = m;
+          }
+          return (a + b) / 2;
+        }
+        t0 = t1;
+        d0 = d1;
+      }
+      return null;
+    }
+
+    function findNextSeason(targetLon, refMs) {
+      const step = 2 * 86400000;
+      const diff = ms => norm180(sunData(getJD(ms)).lon - targetLon);
+      let t0 = refMs;
+      let d0 = diff(t0);
+      for (let i = 0; i < 200; i++) {
+        const t1 = t0 + step;
+        const d1 = diff(t1);
+        if (d0 < 0 && d1 >= 0 && (d1 - d0) < 90) {
+          let a = t0, b = t1;
+          for (let j = 0; j < 22; j++) {
+            const m = (a + b) / 2;
+            if (diff(m) < 0) a = m; else b = m;
+          }
+          return (a + b) / 2;
+        }
+        t0 = t1;
+        d0 = d1;
+      }
+      return null;
+    }
+
+    function refineExtremum(fn, a, b, findMax = false) {
+      const phi = (Math.sqrt(5) - 1) / 2;
+      let x1 = b - phi * (b - a);
+      let x2 = a + phi * (b - a);
+      let f1 = fn(x1), f2 = fn(x2);
+      for (let i = 0; i < 20; i++) {
+        const cond = findMax ? (f1 < f2) : (f1 > f2);
+        if (cond) {
+          a = x1; x1 = x2; f1 = f2;
+          x2 = a + phi * (b - a); f2 = fn(x2);
+        } else {
+          b = x2; x2 = x1; f2 = f1;
+          x1 = b - phi * (b - a); f1 = fn(x1);
+        }
+      }
+      const t = (a + b) / 2;
+      return { t, val: fn(t) };
+    }
+
+    function computeNight(dateStr, stepMin = 2) {
+      const { start, end } = getNightWindowForDate(dateStr);
+      const step = stepMin * 60000;
+      const samples = [];
+      for (let t = start; t <= end; t += step) {
+        const jd = getJD(t);
+        const s = sunData(jd);
+        const m = moonData(jd);
+        samples.push({ t, sunAlt: s.alt, moonAlt: m.alt });
+      }
+      if (samples[samples.length - 1].t < end) {
+        const jd = getJD(end);
+        samples.push({ t: end, sunAlt: sunData(jd).alt, moonAlt: moonData(jd).alt });
+      }
+
+      const findCross = (key, thr, dir) => {
+        const hits = [];
+        for (let i = 1; i < samples.length; i++) {
+          const a = samples[i - 1], b = samples[i];
+          const cond = dir === 'down' ? (a[key] >= thr && b[key] < thr) : (a[key] < thr && b[key] >= thr);
+          if (cond) {
+            const frac = (thr - a[key]) / (b[key] - a[key]);
+            hits.push(a.t + frac * (b.t - a.t));
+          }
+        }
+        return hits;
+      };
+
+      // Solar Nadir (Mitte der Nacht)
+      let minIdx = 0;
+      for (let i = 1; i < samples.length; i++) {
+        if (samples[i].sunAlt < samples[minIdx].sunAlt) minIdx = i;
+      }
+      const nadir = refineExtremum(
+        t => sunData(getJD(t)).alt,
+        samples[Math.max(0, minIdx - 1)].t,
+        samples[Math.min(samples.length - 1, minIdx + 1)].t,
+        false
+      );
+
+      // Mond-Kulmination im 24h-Fenster (inneres Maximum)
+      let moonCulm = null;
+      let bestMoonAlt = -999;
+      for (let i = 1; i < samples.length - 1; i++) {
+        if (samples[i].moonAlt >= samples[i - 1].moonAlt && samples[i].moonAlt >= samples[i + 1].moonAlt) {
+          if (samples[i].moonAlt > bestMoonAlt) {
+            bestMoonAlt = samples[i].moonAlt;
+            moonCulm = refineExtremum(
+              t => moonData(getJD(t)).alt,
+              samples[i - 1].t,
+              samples[i + 1].t,
+              true
+            );
+          }
+        }
+      }
+
+      // Astronomische Nacht & mondfreies Dunkelfenster
+      let astroMins = 0;
+      const darkRanges = [];
+      let curStart = null;
+      for (let i = 0; i < samples.length; i++) {
+        const s = samples[i];
+        const dtMin = i < samples.length - 1 ? (samples[i + 1].t - s.t) / 60000 : 0;
+        if (s.sunAlt < -18) astroMins += dtMin;
+        const isDarkMoonless = s.sunAlt < -18 && s.moonAlt < 0;
+        if (isDarkMoonless && curStart === null) curStart = s.t;
+        if (!isDarkMoonless && curStart !== null) {
+          darkRanges.push([curStart, s.t]);
+          curStart = null;
+        }
+      }
+      if (curStart !== null) darkRanges.push([curStart, end]);
+
+      const darkMins = darkRanges.reduce((acc, [a, b]) => acc + (b - a) / 60000, 0);
+
+      return {
+        dateStr, start, end, samples,
+        solarMidnight: nadir.t,
+        minSunAlt: nadir.val,
+        astroMins, darkRanges, darkMins,
+        sunset: findCross('sunAlt', -0.833, 'down')[0] || null,
+        sunrise: findCross('sunAlt', -0.833, 'up')[0] || null,
+        civilDusk: findCross('sunAlt', -6, 'down')[0] || null,
+        civilDawn: findCross('sunAlt', -6, 'up')[0] || null,
+        nautDusk: findCross('sunAlt', -12, 'down')[0] || null,
+        nautDawn: findCross('sunAlt', -12, 'up')[0] || null,
+        astroDusk: findCross('sunAlt', -18, 'down')[0] || null,
+        astroDawn: findCross('sunAlt', -18, 'up')[0] || null,
+        moonRises: findCross('moonAlt', -0.57, 'up'),
+        moonSets: findCross('moonAlt', -0.57, 'down'),
+        moonCulm
+      };
+    }
+
+    function analyticalNightHours(decDeg, thrDeg) {
+      const cosH = (Math.sin(thrDeg * RAD) - Math.sin(LAT * RAD) * Math.sin(decDeg * RAD)) /
+                   (Math.cos(LAT * RAD) * Math.cos(decDeg * RAD));
+      if (cosH >= 1) return 24;
+      if (cosH <= -1) return 0;
+      const hDeg = Math.acos(cosH) * DEG;
+      return 24 - (2 * hDeg) / 15;
+    }
+
+    function computeYearCurve(year) {
+      const isLeap = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+      const totalDays = isLeap ? 366 : 365;
+      const days = [];
+      for (let i = 0; i < totalDays; i++) {
+        const dt = new Date(Date.UTC(year, 0, 1 + i, 23, 0, 0));
+        const dStr = toDateStr(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+        const sun = sunData(getJD(dt.getTime()));
+        const astroH = analyticalNightHours(sun.dec, -18);
+        const nautH = analyticalNightHours(sun.dec, -12);
+        days.push({ idx: i, dateStr: dStr, astroH, nautH });
+      }
+      return days;
+    }
+
+    function skyPhaseLabel(alt) {
+      if (alt >= -0.833) return 'Tag';
+      if (alt >= -6) return 'Zivile Dämmerung';
+      if (alt >= -12) return 'Nautische Dämmerung';
+      if (alt >= -18) return 'Astron. Dämmerung';
+      return 'Astron. Nacht';
+    }
+
+    function moonPhaseName(pct, eclElong) {
+      if (pct < 2) return 'Neumond';
+      if (pct > 98) return 'Vollmond';
+      if (eclElong < 180) {
+        if (pct < 45) return 'Zunehmende Sichel';
+        if (pct > 55) return 'Zunehmender Mond';
+        return 'Erstes Viertel';
+      }
+      if (pct > 55) return 'Abnehmender Mond';
+      if (pct < 45) return 'Abnehmende Sichel';
+      return 'Letztes Viertel';
+    }
+
+    function drawMoonIcon(eclElong) {
+      const cx = 23, cy = 23, r = 19;
+      const e = norm360(eclElong);
+      const rx = Math.abs(Math.cos(e * RAD)) * r;
+      let d;
+      if (e < 180) {
+        const sweep2 = e < 90 ? 0 : 1;
+        d = `M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${sweep2} ${cx} ${cy - r} Z`;
+      } else {
+        const sweep2 = e < 270 ? 0 : 1;
+        d = `M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${sweep2} ${cx} ${cy - r} Z`;
+      }
+      document.getElementById('moon-lit').setAttribute('d', d);
+    }
+
+    function makeSvgEl(tag, attrs, text) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function drawAltChart(night, isLive, nowMs) {
+      const svg = document.getElementById('alt-chart');
+      const W = 760, H = 230;
+      const padL = 38, padR = 14, padT = 14, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minAlt = -55, maxAlt = 75;
+      const xOf = t => padL + ((t - night.start) / (night.end - night.start)) * plotW;
+      const yOf = a => padT + ((maxAlt - a) / (maxAlt - minAlt)) * plotH;
+
+      svg.innerHTML = '';
+      const defs = makeSvgEl('defs');
+      const clip = makeSvgEl('clipPath', { id: 'alt-clip' });
+      clip.appendChild(makeSvgEl('rect', { x: padL, y: padT, width: plotW, height: plotH }));
+      defs.appendChild(clip);
+      svg.appendChild(defs);
+
+      const g = makeSvgEl('g', { 'clip-path': 'url(#alt-clip)' });
+      // Tages-Grundton
+      g.appendChild(makeSvgEl('rect', { x: padL, y: padT, width: plotW, height: plotH, fill: '#191916' }));
+
+      // Gestufte Dämmerungsbänder (Sonne < 0°, < -6°, < -12°, < -18°)
+      const drawSpan = (a, b, fill) => {
+        if (!a || !b || b <= a) return;
+        g.appendChild(makeSvgEl('rect', {
+          x: xOf(a).toFixed(1), y: padT,
+          width: (xOf(b) - xOf(a)).toFixed(1), height: plotH, fill
+        }));
+      };
+      drawSpan(night.sunset, night.sunrise, '#161613');
+      drawSpan(night.civilDusk, night.civilDawn, '#121210');
+      drawSpan(night.nautDusk, night.nautDawn, '#0d0d0b');
+      drawSpan(night.astroDusk, night.astroDawn, '#070707');
+
+      // Mondfreier Balken unten
+      for (const [rs, re] of night.darkRanges) {
+        g.appendChild(makeSvgEl('rect', {
+          x: xOf(rs).toFixed(1), y: padT + plotH - 4,
+          width: Math.max(1.5, xOf(re) - xOf(rs)).toFixed(1),
+          height: 4, fill: '#eaeae6', opacity: '0.88'
+        }));
+      }
+
+      // Horizontale Hilfslinien
+      for (const a of [-18, -12, -6, 0, 30, 60]) {
+        const y = yOf(a);
+        const isHoriz = a === 0;
+        const isTwi = a < 0;
+        svg.appendChild(makeSvgEl('line', {
+          x1: padL, x2: padL + plotW, y1: y, y2: y,
+          stroke: isHoriz ? '#45453f' : (isTwi ? '#242420' : '#20201d'),
+          'stroke-dasharray': isTwi ? '3,3' : 'none',
+          'stroke-width': 1
+        }));
+        if (a !== -6 && a !== -12) {
+          svg.appendChild(makeSvgEl('text', {
+            x: padL - 6, y: y + 3, 'text-anchor': 'end', fill: '#6e6e68', 'font-size': 9
+          }, `${a}°`));
+        }
+      }
+
+      // Vertikale Stundenmarken (alle 3 Stunden)
+      for (let h = 0; h <= 24; h += 3) {
+        const t = night.start + h * 3600000;
+        if (t > night.end + 60000) break;
+        const x = xOf(t);
+        svg.appendChild(makeSvgEl('line', { x1: x, x2: x, y1: padT, y2: padT + plotH, stroke: '#1e1e1b', 'stroke-width': 1 }));
+        svg.appendChild(makeSvgEl('text', {
+          x, y: H - 8, 'text-anchor': 'middle', fill: '#7a7a74', 'font-size': 9
+        }, fmtTime(t).slice(0, 2)));
+      }
+
+      // Nachtmitte-Markierung
+      const xm = xOf(night.solarMidnight);
+      g.appendChild(makeSvgEl('line', {
+        x1: xm, x2: xm, y1: padT, y2: padT + plotH,
+        stroke: '#353530', 'stroke-dasharray': '2,3', 'stroke-width': 1
+      }));
+
+      const pathOf = key => night.samples.map((s, i) =>
+        `${i === 0 ? 'M' : 'L'}${xOf(s.t).toFixed(1)},${yOf(s[key]).toFixed(1)}`
+      ).join(' ');
+
+      g.appendChild(makeSvgEl('path', { d: pathOf('sunAlt'), fill: 'none', stroke: '#b39b74', 'stroke-width': 1.55 }));
+      g.appendChild(makeSvgEl('path', { d: pathOf('moonAlt'), fill: 'none', stroke: '#d8d8d2', 'stroke-width': 1.4 }));
+
+      if (isLive && nowMs >= night.start && nowMs <= night.end) {
+        const xn = xOf(nowMs);
+        const jdNow = getJD(nowMs);
+        g.appendChild(makeSvgEl('line', { x1: xn, x2: xn, y1: padT, y2: padT + plotH, stroke: '#eaeae6', 'stroke-width': 1, opacity: '0.45' }));
+        g.appendChild(makeSvgEl('circle', { cx: xn, cy: yOf(sunData(jdNow).alt), r: 3, fill: '#b39b74' }));
+        g.appendChild(makeSvgEl('circle', { cx: xn, cy: yOf(moonData(jdNow).alt), r: 3, fill: '#d8d8d2' }));
+      }
+
+      svg.appendChild(g);
+      svg.appendChild(makeSvgEl('rect', { x: padL, y: padT, width: plotW, height: plotH, fill: 'none', stroke: '#232320', 'stroke-width': 1 }));
+    }
+
+    function drawYearChart(yearCurve, selectedStr) {
+      const svg = document.getElementById('year-chart');
+      const W = 760, H = 165;
+      const padL = 34, padR = 14, padT = 12, padB = 24;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxH = 14;
+      const n = yearCurve.length;
+      const xOf = i => padL + (i / (n - 1)) * plotW;
+      const yOf = h => padT + ((maxH - h) / maxH) * plotH;
+
+      svg.innerHTML = '';
+
+      // Horizontales Raster
+      for (const h of [0, 4, 8, 12]) {
+        const y = yOf(h);
+        svg.appendChild(makeSvgEl('line', { x1: padL, x2: padL + plotW, y1: y, y2: y, stroke: '#1e1e1b', 'stroke-width': 1 }));
+        svg.appendChild(makeSvgEl('text', {
+          x: padL - 6, y: y + 3, 'text-anchor': 'end', fill: '#6e6e68', 'font-size': 9
+        }, `${h}h`));
+      }
+
+      // Monatsmarken
+      const months = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+      for (let m = 0; m < 12; m++) {
+        const prefix = `-${String(m + 1).padStart(2, '0')}-01`;
+        const idx = yearCurve.findIndex(d => d.dateStr.endsWith(prefix));
+        if (idx >= 0) {
+          const x = xOf(idx);
+          svg.appendChild(makeSvgEl('line', { x1: x, x2: x, y1: padT, y2: padT + plotH, stroke: '#171715', 'stroke-width': 1 }));
+          svg.appendChild(makeSvgEl('text', {
+            x: x + 4, y: H - 7, fill: '#7a7a74', 'font-size': 9
+          }, months[m]));
+        }
+      }
+
+      // Sommerloch (keine astron. Nacht) dezent markieren
+      const wnIndices = yearCurve.filter(d => d.astroH === 0);
+      if (wnIndices.length) {
+        const x1 = xOf(wnIndices[0].idx);
+        const x2 = xOf(wnIndices[wnIndices.length - 1].idx);
+        svg.appendChild(makeSvgEl('rect', {
+          x: x1, y: padT, width: Math.max(1, x2 - x1), height: plotH,
+          fill: '#161613'
+        }));
+      }
+
+      const nautPath = yearCurve.map((d, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(d.nautH).toFixed(1)}`).join(' ');
+      const astroPath = yearCurve.map((d, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(d.astroH).toFixed(1)}`).join(' ');
+      const areaPath = `${astroPath} L${xOf(n - 1).toFixed(1)},${yOf(0).toFixed(1)} L${xOf(0).toFixed(1)},${yOf(0).toFixed(1)} Z`;
+
+      svg.appendChild(makeSvgEl('path', { d: areaPath, fill: '#eaeae6', opacity: '0.05' }));
+      svg.appendChild(makeSvgEl('path', { d: nautPath, fill: 'none', stroke: '#5d5d58', 'stroke-dasharray': '3,3', 'stroke-width': 1.1 }));
+      svg.appendChild(makeSvgEl('path', { d: astroPath, fill: 'none', stroke: '#eaeae6', 'stroke-width': 1.5 }));
+
+      // Marker für gewähltes Datum
+      const sel = yearCurve.find(d => d.dateStr === selectedStr);
+      if (sel) {
+        const xs = xOf(sel.idx);
+        const ys = yOf(sel.astroH);
+        svg.appendChild(makeSvgEl('line', { x1: xs, x2: xs, y1: padT, y2: padT + plotH, stroke: '#b39b74', 'stroke-width': 1, opacity: '0.7' }));
+        svg.appendChild(makeSvgEl('circle', { cx: xs, cy: ys, r: 3.2, fill: '#b39b74' }));
+      }
+
+      svg.appendChild(makeSvgEl('rect', { x: padL, y: padT, width: plotW, height: plotH, fill: 'none', stroke: '#232320', 'stroke-width': 1 }));
+    }
+
+    function renderLiveTimeBlock(refMs, isLive) {
+      const jd = getJD(refMs);
+      const sun = sunData(jd);
+      const moon = moonData(jd);
+      const ill = moonIllumination(sun, moon);
+
+      const tzOffsetMin = getBerlinOffsetMs(refMs) / 60000;
+      const tzName = tzOffsetMin === 120 ? 'MESZ' : 'MEZ';
+      const lonOffsetMin = 4 * LON - tzOffsetMin; // Weeze relativ zum Zonenmeridian
+      const totalOffsetMin = lonOffsetMin + sun.eotMin;
+
+      document.getElementById('lbl-local').textContent = `Ortszeit (${tzName})`;
+      document.getElementById('val-local').textContent = fmtTime(refMs, isLive);
+      document.getElementById('val-date').textContent = fmtDateLong(refMs);
+      document.getElementById('val-utc').textContent = isLive ? fmtUtc(refMs) : fmtUtc(refMs).slice(0, 5);
+      document.getElementById('val-mode').textContent = isLive ? 'Live' : 'Stand: Nachtmitte';
+      document.getElementById('val-mjd').textContent = `MJD ${(jd - 2400000.5).toFixed(2)}`;
+      document.getElementById('val-jd').textContent = `JD ${jd.toFixed(2)}`;
+      document.getElementById('val-offset').textContent = fmtSignedMin(totalOffsetMin);
+      document.getElementById('val-eot').textContent = `Länge ${lonOffsetMin.toFixed(1)}m · EoT ${sun.eotMin >= 0 ? '+' : '−'}${Math.abs(sun.eotMin).toFixed(1)}m`;
+
+      document.getElementById('sky-status').textContent = skyPhaseLabel(sun.alt);
+      document.getElementById('sun-alt-now').textContent = `Sonne ${sun.alt.toFixed(1)}° · ${azToCompass(sun.az)}`;
+      document.getElementById('moon-pos-now').textContent = `${moon.alt.toFixed(1)}° · ${azToCompass(moon.az)}`;
+
+      drawMoonIcon(ill.eclElong);
+      document.getElementById('moon-pct').textContent = `${ill.pct.toFixed(1)} % beleuchtet`;
+      document.getElementById('moon-phase-name').textContent = moonPhaseName(ill.pct, ill.eclElong);
+      document.getElementById('moon-dist').textContent = `${Math.round(moon.rKm).toLocaleString('de-DE')} km · ${moon.angDiamArcmin.toFixed(1)}′`;
+    }
+
+    function renderFullForSelectedDate() {
+      const activeStr = getCurrentActiveNightStr();
+      const isLive = selectedDateStr === activeStr;
+
+      document.getElementById('date-input').value = selectedDateStr;
+      document.getElementById('btn-today').classList.toggle('active', isLive);
+
+      const night = computeNight(selectedDateStr, 2);
+      cachedNight = night;
+      cachedNightKey = selectedDateStr;
+
+      const refMs = isLive ? Date.now() : night.solarMidnight;
+      const { y } = parseDateStr(selectedDateStr);
+      const nextStr = shiftDateStr(selectedDateStr, 1);
+
+      const dStart = new Date(night.start);
+      const dEnd = new Date(night.end);
+      document.getElementById('night-range-label').textContent =
+        `Nacht ${fmtDateShort(dStart)} → ${fmtDateShort(dEnd)}.${y} · ${isLive ? 'Aktuelle Nacht' : 'Vorausblick / Archiv'}`;
+
+      renderLiveTimeBlock(refMs, isLive);
+
+      // Dämmerung & Nacht
+      const pairStr = (a, b) => (a && b) ? `${fmtTime(a)} – ${fmtTime(b)}` : 'Nicht erreicht';
+      const singleStr = t => t ? `${fmtTime(t)} Uhr` : '—';
+
+      document.getElementById('t-sunset').textContent = singleStr(night.sunset);
+      document.getElementById('t-civil').textContent = pairStr(night.civilDusk, night.civilDawn);
+      document.getElementById('t-naut').textContent = pairStr(night.nautDusk, night.nautDawn);
+      document.getElementById('t-astro').textContent = pairStr(night.astroDusk, night.astroDawn);
+      document.getElementById('t-midnight').textContent = `${fmtTime(night.solarMidnight)} Uhr`;
+      document.getElementById('t-sunrise').textContent = singleStr(night.sunrise);
+      document.getElementById('t-night-len').textContent = night.astroMins > 0
+        ? fmtDur(night.astroMins)
+        : `Keine (min. ${night.minSunAlt.toFixed(1)}°)`;
+
+      if (night.darkRanges.length) {
+        const spans = night.darkRanges.map(([a, b]) => `${fmtTime(a)}–${fmtTime(b)}`).join(', ');
+        document.getElementById('t-dark-win').textContent = `${spans} (${fmtDur(night.darkMins)})`;
+      } else {
+        document.getElementById('t-dark-win').textContent = 'Keines';
+      }
+
+      // Mond-Details
+      const jdRef = getJD(refMs);
+      const illRef = moonIllumination(sunData(jdRef), moonData(jdRef));
+      const prevNew = findMoonPhase(0, refMs, -1);
+      const ageDays = prevNew ? (refMs - prevNew) / 86400000 : null;
+      document.getElementById('moon-age').textContent =
+        `${ageDays != null ? ageDays.toFixed(1) + ' d' : '—'} · ${illRef.elongSep.toFixed(0)}°`;
+
+      const riseTxt = night.moonRises.length ? night.moonRises.map(t => fmtTime(t)).join(', ') : '—';
+      const setTxt = night.moonSets.length ? night.moonSets.map(t => fmtTime(t)).join(', ') : '—';
+      document.getElementById('moon-riseset').textContent = `${riseTxt} / ${setTxt}`;
+
+      document.getElementById('moon-culm').textContent = night.moonCulm
+        ? `${fmtTime(night.moonCulm.t)} Uhr (${night.moonCulm.val.toFixed(1)}°)`
+        : 'außerhalb 12–12 Uhr';
+
+      // Nächste 4 Hauptphasen chronologisch
+      const phases = [
+        { name: 'Neumond', t: findMoonPhase(0, refMs, 1) },
+        { name: 'Erstes Viertel', t: findMoonPhase(90, refMs, 1) },
+        { name: 'Vollmond', t: findMoonPhase(180, refMs, 1) },
+        { name: 'Letztes Viertel', t: findMoonPhase(270, refMs, 1) }
+      ].filter(p => p.t).sort((a, b) => a.t - b.t);
+
+      const pList = document.getElementById('moon-phases-list');
+      pList.innerHTML = '';
+      for (const ph of phases) {
+        const days = Math.max(0, Math.round((ph.t - refMs) / 86400000));
+        const row = document.createElement('div');
+        row.className = 'kv-row';
+        const dt = document.createElement('dt'); dt.textContent = ph.name;
+        const dd = document.createElement('dd'); dd.textContent = `${fmtDateTimeShort(ph.t)} (${days} d)`;
+        row.append(dt, dd);
+        pList.appendChild(row);
+      }
+
+      // 24h-Höhenkurve
+      drawAltChart(night, isLive, Date.now());
+      lastChartMinute = Math.floor(Date.now() / 60000);
+
+      // Jahreslauf & Sonnengeometrie
+      document.getElementById('year-label').textContent = `Jahr ${y}`;
+      const prevNight = computeNight(shiftDateStr(selectedDateStr, -1), 4);
+      const nextNight = computeNight(nextStr, 4);
+      const dPrev = night.astroMins - prevNight.astroMins;
+      const dNext = nextNight.astroMins - night.astroMins;
+      const fmtDelta = d => {
+        if (night.astroMins === 0 && Math.abs(d) < 0.5) return '0 min (Sommerloch)';
+        return `${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(1)} min`;
+      };
+      document.getElementById('delta-prev').textContent = fmtDelta(dPrev);
+      document.getElementById('delta-next').textContent = fmtDelta(dNext);
+      document.getElementById('sun-min-alt').textContent = `${night.minSunAlt.toFixed(1)}°`;
+
+      const yearCurve = computeYearCurve(y);
+      const selIdx = yearCurve.findIndex(d => d.dateStr === selectedDateStr);
+      const wnDays = yearCurve.filter(d => d.astroH === 0);
+      const wnEl = document.getElementById('white-nights');
+
+      if (selIdx >= 0 && yearCurve[selIdx].astroH === 0) {
+        const nextDark = yearCurve.find(d => d.idx > selIdx && d.astroH > 0);
+        if (nextDark) {
+          const diffD = nextDark.idx - selIdx;
+          const p = parseDateStr(nextDark.dateStr);
+          wnEl.textContent = `Aktiv · −18° wieder ab ${String(p.d).padStart(2,'0')}.${String(p.m).padStart(2,'0')}. (${diffD} d)`;
+        } else {
+          wnEl.textContent = 'Aktiv';
+        }
+      } else if (wnDays.length && selIdx >= 0 && selIdx < wnDays[0].idx) {
+        const diffD = wnDays[0].idx - selIdx;
+        const a = parseDateStr(wnDays[0].dateStr);
+        const b = parseDateStr(wnDays[wnDays.length - 1].dateStr);
+        wnEl.textContent = `in ${diffD} d (${String(a.d).padStart(2,'0')}.${String(a.m).padStart(2,'0')}.–${String(b.d).padStart(2,'0')}.${String(b.m).padStart(2,'0')}.)`;
+      } else {
+        const nextYrCurve = computeYearCurve(y + 1);
+        const nextWn = nextYrCurve.filter(d => d.astroH === 0);
+        if (nextWn.length && selIdx >= 0) {
+          const diffD = (yearCurve.length - selIdx) + nextWn[0].idx;
+          const a = parseDateStr(nextWn[0].dateStr);
+          const b = parseDateStr(nextWn[nextWn.length - 1].dateStr);
+          wnEl.textContent = `in ${diffD} d (${String(a.d).padStart(2,'0')}.${String(a.m).padStart(2,'0')}.–${String(b.d).padStart(2,'0')}.${String(b.m).padStart(2,'0')}.)`;
+        } else {
+          wnEl.textContent = '—';
+        }
+      }
+
+      // Nächste Sonnenwenden & Tagundnachtgleichen
+      const seasons = [
+        { name: 'Frühlings-Äquinoktium', t: findNextSeason(0, refMs) },
+        { name: 'Sommersonnenwende', t: findNextSeason(90, refMs) },
+        { name: 'Herbst-Äquinoktium', t: findNextSeason(180, refMs) },
+        { name: 'Wintersonnenwende', t: findNextSeason(270, refMs) }
+      ].filter(s => s.t).sort((a, b) => a.t - b.t);
+
+      const sList = document.getElementById('seasons-list');
+      sList.innerHTML = '';
+      for (const s of seasons) {
+        const days = Math.max(0, Math.round((s.t - refMs) / 86400000));
+        const row = document.createElement('div');
+        row.className = 'kv-row';
+        const dt = document.createElement('dt'); dt.textContent = s.name;
+        const dd = document.createElement('dd'); dd.textContent = `${fmtDateShort(s.t)}. (${days} d)`;
+        row.append(dt, dd);
+        sList.appendChild(row);
+      }
+
+      drawYearChart(yearCurve, selectedDateStr);
+
+      // 14-Tage-Vorschau
+      const tbody = document.getElementById('forecast-body');
+      tbody.innerHTML = '';
+      for (let i = 0; i < 14; i++) {
+        const dStr = shiftDateStr(selectedDateStr, i);
+        const fn = i === 0 ? night : computeNight(dStr, 4);
+        const jdMid = getJD(fn.solarMidnight);
+        const illMid = moonIllumination(sunData(jdMid), moonData(jdMid));
+
+        const tr = document.createElement('tr');
+        if (dStr === selectedDateStr) tr.classList.add('active-row');
+        tr.addEventListener('click', () => {
+          selectedDateStr = dStr;
+          renderFullForSelectedDate();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const dayLabel = new Intl.DateTimeFormat('de-DE', {
+          timeZone: TZ, weekday: 'short', day: '2-digit', month: '2-digit'
+        }).format(new Date(fn.start));
+
+        const winTxt = fn.darkRanges.length
+          ? fn.darkRanges.map(([a, b]) => `${fmtTime(a)}–${fmtTime(b)}`).join(', ')
+          : '—';
+
+        const addTd = (txt, cls) => {
+          const td = document.createElement('td');
+          if (cls) td.className = cls;
+          td.textContent = txt;
+          tr.appendChild(td);
+        };
+
+        addTd(dayLabel);
+        addTd(`${Math.round(illMid.pct)} %`, 'num');
+        addTd(fn.astroMins > 0 ? fmtDur(fn.astroMins) : '—', 'num');
+        addTd(winTxt);
+        addTd(fn.darkMins > 0 ? fmtDur(fn.darkMins) : '0 h 00 min', 'num');
+
+        const tdBar = document.createElement('td');
+        const track = document.createElement('span');
+        track.className = 'bar-track';
+        const fill = document.createElement('span');
+        fill.className = 'bar-fill';
+        fill.style.width = `${Math.min(100, (fn.darkMins / 720) * 100).toFixed(0)}%`;
+        track.appendChild(fill);
+        tdBar.appendChild(track);
+        tr.appendChild(tdBar);
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    // Event-Handler für Datumswähler
+    document.getElementById('date-input').addEventListener('change', e => {
+      if (e.target.value) {
+        selectedDateStr = e.target.value;
+        renderFullForSelectedDate();
+      }
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      selectedDateStr = shiftDateStr(selectedDateStr, -1);
+      renderFullForSelectedDate();
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      selectedDateStr = shiftDateStr(selectedDateStr, 1);
+      renderFullForSelectedDate();
+    });
+
+    document.getElementById('btn-today').addEventListener('click', () => {
+      selectedDateStr = getCurrentActiveNightStr();
+      renderFullForSelectedDate();
+    });
+
+    // Start & sparsames Live-Ticking (nur im Live-Modus)
+    selectedDateStr = getCurrentActiveNightStr();
+    renderFullForSelectedDate();
+
+    setInterval(() => {
+      const activeStr = getCurrentActiveNightStr();
+      if (selectedDateStr !== activeStr) return;
+      const nowMs = Date.now();
+      renderLiveTimeBlock(nowMs, true);
+      const curMin = Math.floor(nowMs / 60000);
+      if (curMin !== lastChartMinute && cachedNight && cachedNightKey === activeStr) {
+        drawAltChart(cachedNight, true, nowMs);
+        lastChartMinute = curMin;
+      }
+    }, 1000);
+  })();
+  </script>
+</body>
+</html>
