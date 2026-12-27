@@ -269,14 +269,20 @@ h3 {
   }
 }
 
-/* Setup-Abschnitt (mobil normaler Block, Desktop Randbox) */
+/* Setup-Abschnitt (mobil eigene abgegrenzte Box vor Kontakt, Desktop Randbox) */
 .setup-aside {
-  padding: clamp(2.6rem, 5vw, 3.6rem) 0;
-  border-bottom: 1px solid var(--line);
+  margin: 2.5rem 0;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  background: #0e0e0d;
 }
 
 .setup-aside .section-label {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
+}
+
+.contact {
+  border-top: 1px solid var(--line);
 }
 
 .setup-list {
@@ -329,6 +335,7 @@ h3 {
 
   .top-nav {
     grid-column: 1 / -1;
+    grid-row: 1;
   }
 
   .intro {
@@ -342,27 +349,25 @@ h3 {
   }
 
   .contact {
+    grid-column: 1;
+    grid-row: 4;
+    border-top: 0;
     border-bottom: 0;
   }
 
   .setup-aside {
     grid-column: 2;
-    grid-row: 2 / 4;
+    grid-row: 2 / 5;
     align-self: start;
     position: sticky;
     top: 2rem;
     margin: 4.75rem 0 2rem;
-    padding: 1.25rem 1.35rem;
-    border: 1px solid var(--line);
-    background: #0e0e0d;
-  }
-
-  .setup-aside .section-label {
-    margin-bottom: 1.1rem;
   }
 
   .footer {
     grid-column: 1 / -1;
+    grid-row: 5;
     border-top: 1px solid var(--line);
   }
 }
+
