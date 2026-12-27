@@ -51,8 +51,21 @@
       color: var(--muted);
     }
 
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .top-sep {
+      color: var(--dim);
+      user-select: none;
+    }
+
     .top-bar a,
-    .loc-trigger {
+    .loc-trigger,
+    .lang-toggle {
       color: var(--muted);
       text-decoration: none;
       background: none;
@@ -65,7 +78,17 @@
 
     .top-bar a:hover,
     .loc-trigger:hover,
-    .loc-trigger[aria-expanded="true"] {
+    .loc-trigger[aria-expanded="true"],
+    .lang-toggle:hover {
+      color: var(--text);
+    }
+
+    .lang-toggle {
+      letter-spacing: 0.04em;
+      color: var(--dim);
+    }
+
+    .lang-toggle .active {
       color: var(--text);
     }
 
@@ -500,30 +523,36 @@
   <div class="page">
     <nav class="top-bar" aria-label="Navigation">
       <a href="/">&larr; niklas-gelda.de</a>
-      <button type="button" id="top-loc-btn" class="loc-trigger" aria-expanded="false" aria-controls="loc-panel">
-        Weeze (51,63° N, 6,20° O) · Standort ▾
-      </button>
+      <div class="top-bar-right">
+        <button type="button" id="top-loc-btn" class="loc-trigger" aria-expanded="false" aria-controls="loc-panel">
+          Weeze (51,63° N, 6,20° O) · Standort ▾
+        </button>
+        <span class="top-sep" aria-hidden="true">·</span>
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Sprache wechseln / Switch language" title="Deutsch / English">
+          <span data-lang-ind="de" class="active">DE</span>/<span data-lang-ind="en">EN</span>
+        </button>
+      </div>
     </nav>
 
     <!-- Aufklappbare Offline-Standortwahl -->
     <section id="loc-panel" class="loc-panel" aria-label="Standort und Koordinaten wählen" hidden>
       <div class="loc-grid">
         <div class="loc-field">
-          <label for="loc-city-input">Stadt oder Astro-Standort (Offline)</label>
-          <input type="text" id="loc-city-input" placeholder="z. B. Bielefeld, La Palma, Atacama, Tokio …" autocomplete="off">
+          <label for="loc-city-input" data-i18n="locCityLabel">Stadt oder Astro-Standort (Offline)</label>
+          <input type="text" id="loc-city-input" data-i18n-placeholder="locCityPlaceholder" placeholder="z. B. Bielefeld, La Palma, Atacama, Tokio …" autocomplete="off">
           <div id="loc-results" class="loc-results" role="listbox" aria-label="Suchvorschläge"></div>
         </div>
         <div class="loc-field">
-          <label for="loc-coord-input">Koordinaten (Breite, Länge)</label>
+          <label for="loc-coord-input" data-i18n="locCoordLabel">Koordinaten (Breite, Länge)</label>
           <form id="loc-coord-form" class="loc-row">
-            <input type="text" id="loc-coord-input" placeholder="51.627, 6.197 oder 28.76° N, 17.89° W" autocomplete="off">
-            <button type="submit" class="loc-btn">Übernehmen</button>
+            <input type="text" id="loc-coord-input" data-i18n-placeholder="locCoordPlaceholder" placeholder="51.627, 6.197 oder 28.76° N, 17.89° W" autocomplete="off">
+            <button type="submit" class="loc-btn" data-i18n="applyBtn">Übernehmen</button>
           </form>
         </div>
       </div>
       <div class="loc-footer">
         <span id="loc-meta">100 % offline · Zeitzone wird automatisch angepasst</span>
-        <button type="button" id="loc-reset-btn" class="loc-btn" hidden>Zurück zu Weeze</button>
+        <button type="button" id="loc-reset-btn" class="loc-btn" data-i18n="resetWeeze" hidden>Zurück zu Weeze</button>
       </div>
     </section>
 
@@ -533,17 +562,17 @@
         <p class="subtitle" id="night-range-label">Nacht —</p>
       </div>
       <div class="date-controls" aria-label="Datumswähler">
-        <button type="button" id="btn-prev" title="Vorherige Nacht">&larr;</button>
+        <button type="button" id="btn-prev" data-i18n-title="prevNight" title="Vorherige Nacht">&larr;</button>
         <input type="date" id="date-input" aria-label="Datum wählen">
-        <button type="button" id="btn-next" title="Nächste Nacht">&rarr;</button>
-        <button type="button" id="btn-today" class="active">Heute</button>
+        <button type="button" id="btn-next" data-i18n-title="nextNight" title="Nächste Nacht">&rarr;</button>
+        <button type="button" id="btn-today" class="active" data-i18n="today">Heute</button>
       </div>
     </header>
 
     <!-- 1. Zeit & Bezugssysteme -->
     <section class="panel" aria-label="Zeit und Bezugssysteme">
       <div class="panel-label">
-        <span>Zeit &amp; Bezugssysteme</span>
+        <span data-i18n="secTime">Zeit &amp; Bezugssysteme</span>
         <span id="sky-status">—</span>
       </div>
       <div class="stat-strip">
@@ -558,12 +587,12 @@
           <div class="stat-sub" id="val-mode">Live</div>
         </div>
         <div>
-          <div class="stat-label">Julianisches Datum</div>
+          <div class="stat-label" data-i18n="lblJulian">Julianisches Datum</div>
           <div class="stat-value" id="val-mjd">MJD —</div>
           <div class="stat-sub" id="val-jd">JD —</div>
         </div>
         <div>
-          <div class="stat-label">Wahre Ortszeit</div>
+          <div class="stat-label" data-i18n="lblSolarTime">Wahre Ortszeit</div>
           <div class="stat-value" id="val-offset">—</div>
           <div class="stat-sub" id="val-eot">Zeitgleichung —</div>
         </div>
@@ -574,24 +603,24 @@
     <div class="grid-2">
       <section class="panel" aria-label="Dämmerung und Nachtfenster">
         <h2 class="panel-label">
-          <span>Dämmerung &amp; Nacht</span>
+          <span data-i18n="secTwilight">Dämmerung &amp; Nacht</span>
           <span id="sun-alt-now">—</span>
         </h2>
         <dl class="kv-list">
-          <div class="kv-row"><dt>Sonnenuntergang</dt><dd id="t-sunset">—</dd></div>
-          <div class="kv-row"><dt>Zivile Nacht (−6°)</dt><dd id="t-civil">—</dd></div>
-          <div class="kv-row"><dt>Nautische Nacht (−12°)</dt><dd id="t-naut">—</dd></div>
-          <div class="kv-row"><dt>Astron. Nacht (−18°)</dt><dd id="t-astro">—</dd></div>
-          <div class="kv-row"><dt>Mitte der Nacht (Nadir)</dt><dd id="t-midnight">—</dd></div>
-          <div class="kv-row"><dt>Sonnenaufgang</dt><dd id="t-sunrise">—</dd></div>
-          <div class="kv-row highlight"><dt>Astron. Nachtdauer</dt><dd id="t-night-len">—</dd></div>
-          <div class="kv-row highlight"><dt>Mondfreies Dunkelfenster</dt><dd id="t-dark-win">—</dd></div>
+          <div class="kv-row"><dt data-i18n="sunset">Sonnenuntergang</dt><dd id="t-sunset">—</dd></div>
+          <div class="kv-row"><dt data-i18n="civilNight">Zivile Nacht (−6°)</dt><dd id="t-civil">—</dd></div>
+          <div class="kv-row"><dt data-i18n="nautNight">Nautische Nacht (−12°)</dt><dd id="t-naut">—</dd></div>
+          <div class="kv-row"><dt data-i18n="astroNight">Astron. Nacht (−18°)</dt><dd id="t-astro">—</dd></div>
+          <div class="kv-row"><dt data-i18n="solarMidnight">Mitte der Nacht (Nadir)</dt><dd id="t-midnight">—</dd></div>
+          <div class="kv-row"><dt data-i18n="sunrise">Sonnenaufgang</dt><dd id="t-sunrise">—</dd></div>
+          <div class="kv-row highlight"><dt data-i18n="astroNightDur">Astron. Nachtdauer</dt><dd id="t-night-len">—</dd></div>
+          <div class="kv-row highlight"><dt data-i18n="moonlessWin">Mondfreies Dunkelfenster</dt><dd id="t-dark-win">—</dd></div>
         </dl>
       </section>
 
       <section class="panel" aria-label="Monddetails">
         <h2 class="panel-label">
-          <span>Mond</span>
+          <span data-i18n="secMoon">Mond</span>
           <span id="moon-pos-now">—</span>
         </h2>
         <div class="moon-head">
@@ -605,12 +634,12 @@
           </div>
         </div>
         <dl class="kv-list">
-          <div class="kv-row"><dt>Mondalter / Elongation</dt><dd id="moon-age">—</dd></div>
-          <div class="kv-row"><dt>Aufgang / Untergang</dt><dd id="moon-riseset">—</dd></div>
-          <div class="kv-row"><dt>Kulmination (Max. Höhe)</dt><dd id="moon-culm">—</dd></div>
-          <div class="kv-row"><dt>Entfernung / Ø scheinbar</dt><dd id="moon-dist">—</dd></div>
+          <div class="kv-row"><dt data-i18n="moonAge">Mondalter / Elongation</dt><dd id="moon-age">—</dd></div>
+          <div class="kv-row"><dt data-i18n="moonRiseSet">Aufgang / Untergang</dt><dd id="moon-riseset">—</dd></div>
+          <div class="kv-row"><dt data-i18n="moonCulm">Kulmination (Max. Höhe)</dt><dd id="moon-culm">—</dd></div>
+          <div class="kv-row"><dt data-i18n="moonDist">Entfernung / Ø scheinbar</dt><dd id="moon-dist">—</dd></div>
         </dl>
-        <div class="sub-heading">Nächste Hauptphasen</div>
+        <div class="sub-heading" data-i18n="nextPhases">Nächste Hauptphasen</div>
         <dl class="kv-list" id="moon-phases-list"></dl>
       </section>
     </div>
@@ -618,35 +647,35 @@
     <!-- 3. 24-Stunden-Höhenkurve -->
     <section class="panel" aria-label="24-Stunden-Höhenkurve">
       <div class="panel-label">
-        <span>24-Stunden-Höhenverlauf (12:00 – 12:00)</span>
-        <span>Sonne &amp; Mond</span>
+        <span data-i18n="secAltChart">24-Stunden-Höhenverlauf (12:00 – 12:00)</span>
+        <span data-i18n="sunAndMoon">Sonne &amp; Mond</span>
       </div>
       <div class="chart-wrap">
         <svg id="alt-chart" class="chart" viewBox="0 0 760 230" preserveAspectRatio="xMidYMid meet"></svg>
       </div>
       <div class="legend">
-        <span class="legend-item"><span class="swatch" style="background:var(--sun)"></span>Sonne</span>
-        <span class="legend-item"><span class="swatch" style="background:var(--moon)"></span>Mond</span>
-        <span class="legend-item"><span class="swatch-box" style="background:#161613"></span>Zivil (−6°)</span>
-        <span class="legend-item"><span class="swatch-box" style="background:#11110f"></span>Nautisch (−12°)</span>
-        <span class="legend-item"><span class="swatch-box" style="background:#070707"></span>Astron. (−18°)</span>
-        <span class="legend-item"><span class="swatch" style="background:#eaeae6;height:4px"></span>Mondfrei</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--sun)"></span><span data-i18n="sun">Sonne</span></span>
+        <span class="legend-item"><span class="swatch" style="background:var(--moon)"></span><span data-i18n="moon">Mond</span></span>
+        <span class="legend-item"><span class="swatch-box" style="background:#161613"></span><span data-i18n="legCivil">Zivil (−6°)</span></span>
+        <span class="legend-item"><span class="swatch-box" style="background:#11110f"></span><span data-i18n="legNaut">Nautisch (−12°)</span></span>
+        <span class="legend-item"><span class="swatch-box" style="background:#070707"></span><span data-i18n="legAstro">Astron. (−18°)</span></span>
+        <span class="legend-item"><span class="swatch" style="background:#eaeae6;height:4px"></span><span data-i18n="legMoonless">Mondfrei</span></span>
       </div>
     </section>
 
     <!-- 4. Jahreslauf & Geometrie der Sonne -->
     <section class="panel" aria-label="Jahreslauf und Geometrie der Sonne">
       <div class="panel-label">
-        <span>Jahreslauf &amp; Sonnengeometrie</span>
+        <span data-i18n="secAnnual">Jahreslauf &amp; Sonnengeometrie</span>
         <span id="year-label">—</span>
       </div>
       <div class="grid-2" style="margin-top:0">
         <div>
           <dl class="kv-list">
-            <div class="kv-row"><dt>Änderung zur Vornacht</dt><dd id="delta-prev">—</dd></div>
-            <div class="kv-row"><dt>Änderung zur Folgenacht</dt><dd id="delta-next">—</dd></div>
-            <div class="kv-row"><dt>Minimale Sonnenhöhe</dt><dd id="sun-min-alt">—</dd></div>
-            <div class="kv-row"><dt>„Weiße Nächte“ (−18°)</dt><dd id="white-nights">—</dd></div>
+            <div class="kv-row"><dt data-i18n="deltaPrev">Änderung zur Vornacht</dt><dd id="delta-prev">—</dd></div>
+            <div class="kv-row"><dt data-i18n="deltaNext">Änderung zur Folgenacht</dt><dd id="delta-next">—</dd></div>
+            <div class="kv-row"><dt data-i18n="minSunAlt">Minimale Sonnenhöhe</dt><dd id="sun-min-alt">—</dd></div>
+            <div class="kv-row"><dt data-i18n="whiteNights">„Weiße Nächte“ (−18°)</dt><dd id="white-nights">—</dd></div>
           </dl>
         </div>
         <div>
@@ -659,41 +688,41 @@
         <svg id="year-chart" class="chart" viewBox="0 0 760 165" preserveAspectRatio="xMidYMid meet"></svg>
       </div>
       <div class="legend">
-        <span class="legend-item"><span class="swatch" style="background:#eaeae6"></span>Astronomische Nacht (&lt; −18°)</span>
-        <span class="legend-item"><span class="swatch-dashed"></span>Nautische Nacht (&lt; −12°)</span>
-        <span class="legend-item"><span class="swatch" style="background:var(--sun)"></span>Gewähltes Datum</span>
+        <span class="legend-item"><span class="swatch" style="background:#eaeae6"></span><span data-i18n="legAstroYear">Astronomische Nacht (&lt; −18°)</span></span>
+        <span class="legend-item"><span class="swatch-dashed"></span><span data-i18n="legNautYear">Nautische Nacht (&lt; −12°)</span></span>
+        <span class="legend-item"><span class="swatch" style="background:var(--sun)"></span><span data-i18n="legSelDate">Gewähltes Datum</span></span>
       </div>
     </section>
 
     <!-- 5. 14-Tage-Vorschau -->
     <section class="panel" aria-label="14-Tage-Vorschau mondfreie Nachtstunden">
       <div class="panel-label">
-        <span>14-Tage-Vorschau · Mondfreie Nachtstunden</span>
-        <span>Zeile klicken für Tagesansicht</span>
+        <span data-i18n="secForecast">14-Tage-Vorschau · Mondfreie Nachtstunden</span>
+        <span data-i18n="clickRowHint">Zeile klicken für Tagesansicht</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Nacht</th>
-              <th class="num">Mond</th>
-              <th class="num">Astron. Nacht</th>
-              <th>Mondfreies Fenster</th>
-              <th class="num">Dauer</th>
+              <th data-i18n="colNight">Nacht</th>
+              <th class="num" data-i18n="colMoon">Mond</th>
+              <th class="num" data-i18n="colAstroNight">Astron. Nacht</th>
+              <th data-i18n="colMoonlessWin">Mondfreies Fenster</th>
+              <th class="num" data-i18n="colDuration">Dauer</th>
               <th></th>
             </tr>
           </thead>
           <tbody id="forecast-body"></tbody>
         </table>
       </div>
-      <p class="note">
+      <p class="note" data-i18n="forecastNote">
         Rein kalendarisch berechnet (Sonne &lt; −18° und Mond unter dem Horizont). Keine Wetterdaten.
       </p>
     </section>
 
     <footer>
       <span id="footer-loc">Standort: Weeze (51,63° N, 6,20° O) · Zeitzone: Europe/Berlin</span><br>
-      Alle Werte werden lokal im Browser über vereinfachte astronomische Ephemeriden berechnet (typische Genauigkeit: wenige Sekunden).
+      <span data-i18n="footerMethod">Alle Werte werden vollständig lokal im Browser über vereinfachte astronomische Ephemeriden berechnet (typische Genauigkeit: wenige Minuten).</span>
     </footer>
   </div>
 
@@ -702,8 +731,236 @@
     const RAD = Math.PI / 180;
     const DEG = 180 / Math.PI;
     const LOC_STORAGE_KEY = 'ng_sky_location_v1';
+    const LANG_STORAGE_KEY = 'ng_sky_lang_v1';
 
-    // Offline-Datenbank: [Name, Region/Land, Breite, Länge, IANA-Zeitzone]
+    const I18N = {
+      de: {
+        locale: 'de-DE',
+        ephemeris: 'Ephemeriden',
+        locationBtn: 'Standort ▾',
+        locCityLabel: 'Stadt oder Astro-Standort (Offline)',
+        locCityPlaceholder: 'z. B. Bielefeld, La Palma, Atacama, Tokio …',
+        locCoordLabel: 'Koordinaten (Breite, Länge)',
+        locCoordPlaceholder: '51.627, 6.197 oder 28.76° N, 17.89° W',
+        applyBtn: 'Übernehmen',
+        resetWeeze: 'Zurück zu Weeze',
+        prevNight: 'Vorherige Nacht',
+        nextNight: 'Nächste Nacht',
+        today: 'Heute',
+        secTime: 'Zeit & Bezugssysteme',
+        localTime: 'Ortszeit',
+        lblJulian: 'Julianisches Datum',
+        lblSolarTime: 'Wahre Ortszeit',
+        live: 'Live',
+        atMidnight: 'Stand: Nachtmitte',
+        lonShort: 'Länge',
+        secTwilight: 'Dämmerung & Nacht',
+        sunset: 'Sonnenuntergang',
+        civilNight: 'Zivile Nacht (−6°)',
+        nautNight: 'Nautische Nacht (−12°)',
+        astroNight: 'Astron. Nacht (−18°)',
+        solarMidnight: 'Mitte der Nacht (Nadir)',
+        sunrise: 'Sonnenaufgang',
+        astroNightDur: 'Astron. Nachtdauer',
+        moonlessWin: 'Mondfreies Dunkelfenster',
+        secMoon: 'Mond',
+        moonAge: 'Mondalter / Elongation',
+        moonRiseSet: 'Aufgang / Untergang',
+        moonCulm: 'Kulmination (Max. Höhe)',
+        moonDist: 'Entfernung / Ø scheinbar',
+        nextPhases: 'Nächste Hauptphasen',
+        secAltChart: '24-Stunden-Höhenverlauf (12:00 – 12:00)',
+        sunAndMoon: 'Sonne & Mond',
+        sun: 'Sonne',
+        moon: 'Mond',
+        legCivil: 'Zivil (−6°)',
+        legNaut: 'Nautisch (−12°)',
+        legAstro: 'Astron. (−18°)',
+        legMoonless: 'Mondfrei',
+        secAnnual: 'Jahreslauf & Sonnengeometrie',
+        deltaPrev: 'Änderung zur Vornacht',
+        deltaNext: 'Änderung zur Folgenacht',
+        minSunAlt: 'Minimale Sonnenhöhe',
+        whiteNights: '„Weiße Nächte“ (−18°)',
+        yearCurveHeading: 'Jahreskurve der Nachtdauer',
+        legAstroYear: 'Astronomische Nacht (< −18°)',
+        legNautYear: 'Nautische Nacht (< −12°)',
+        legSelDate: 'Gewähltes Datum',
+        secForecast: '14-Tage-Vorschau · Mondfreie Nachtstunden',
+        clickRowHint: 'Zeile klicken für Tagesansicht',
+        colNight: 'Nacht',
+        colMoon: 'Mond',
+        colAstroNight: 'Astron. Nacht',
+        colMoonlessWin: 'Mondfreies Fenster',
+        colDuration: 'Dauer',
+        forecastNote: 'Rein kalendarisch berechnet (Sonne < −18° und Mond unter dem Horizont). Keine Wetterdaten.',
+        footerMethod: 'Alle Werte werden vollständig lokal im Browser über vereinfachte astronomische Ephemeriden berechnet (typische Genauigkeit: wenige Minuten).',
+        nightPrefix: 'Nacht',
+        currentNight: 'Aktuelle Nacht',
+        forecastArchive: 'Vorausblick / Archiv',
+        yearPrefix: 'Jahr',
+        notReached: 'Nicht erreicht',
+        continuous24h: 'Durchgehend (24 h)',
+        noneFem: 'Keine',
+        noneNeut: 'Keines',
+        minLabel: 'min.',
+        illuminated: 'beleuchtet',
+        outsideWindow: 'außerhalb 12–12 Uhr',
+        timeSuffix: ' Uhr',
+        dayUnit: 'd',
+        summerGap: '0 min (Sommerloch)',
+        polarNight: '0 min (Polarnacht)',
+        wnActive: 'Aktiv',
+        wnActiveReturn: 'Aktiv · −18° wieder ab',
+        wnInPrefix: 'in',
+        wnNone: 'Keine (< 48,6° Breite)',
+        noCityFound: 'Kein Ort in der Offline-Liste gefunden – rechts direkt Koordinaten eingeben.',
+        invalidCoord: 'Format nicht erkannt. Beispiel: 51.627, 6.197 oder 28.76° N, 17.89° W',
+        nearPrefix: 'Nahe',
+        directlyAt: 'Direkt bei',
+        nearestPlace: 'Nächster Ort:',
+        ofWord: 'von',
+        tzLabel: 'Zeitzone',
+        geoTzNote: 'geogr. Zonenzeit',
+        offlineCount: 'Orte offline verfügbar',
+        locationLabel: 'Standort',
+        skyDay: 'Tag',
+        skyCivil: 'Zivile Dämmerung',
+        skyNaut: 'Nautische Dämmerung',
+        skyAstro: 'Astron. Dämmerung',
+        skyNight: 'Astron. Nacht',
+        phaseNew: 'Neumond',
+        phaseFirst: 'Erstes Viertel',
+        phaseFull: 'Vollmond',
+        phaseLast: 'Letztes Viertel',
+        phaseWaxCres: 'Zunehmende Sichel',
+        phaseWaxGib: 'Zunehmender Mond',
+        phaseWanGib: 'Abnehmender Mond',
+        phaseWanCres: 'Abnehmende Sichel',
+        seasonSpring: 'Frühlings-Äquinoktium',
+        seasonSummer: 'Sommersonnenwende',
+        seasonAutumn: 'Herbst-Äquinoktium',
+        seasonWinter: 'Wintersonnenwende',
+        months: ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],
+        compass: ['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'],
+        eastLetter: 'O',
+        decSep: ','
+      },
+      en: {
+        locale: 'en-GB',
+        ephemeris: 'Ephemeris',
+        locationBtn: 'Location ▾',
+        locCityLabel: 'City or Astro Site (Offline)',
+        locCityPlaceholder: 'e.g. Bielefeld, La Palma, Atacama, Tokyo …',
+        locCoordLabel: 'Coordinates (Lat, Lon)',
+        locCoordPlaceholder: '51.627, 6.197 or 28.76° N, 17.89° W',
+        applyBtn: 'Apply',
+        resetWeeze: 'Reset to Weeze',
+        prevNight: 'Previous night',
+        nextNight: 'Next night',
+        today: 'Today',
+        secTime: 'Time & Reference Systems',
+        localTime: 'Local Time',
+        lblJulian: 'Julian Date',
+        lblSolarTime: 'Apparent Solar Time',
+        live: 'Live',
+        atMidnight: 'At solar midnight',
+        lonShort: 'Lon',
+        secTwilight: 'Twilight & Night',
+        sunset: 'Sunset',
+        civilNight: 'Civil Night (−6°)',
+        nautNight: 'Nautical Night (−12°)',
+        astroNight: 'Astron. Night (−18°)',
+        solarMidnight: 'Solar Midnight (Nadir)',
+        sunrise: 'Sunrise',
+        astroNightDur: 'Astron. Night Duration',
+        moonlessWin: 'Moonless Dark Window',
+        secMoon: 'Moon',
+        moonAge: 'Moon Age / Elongation',
+        moonRiseSet: 'Rise / Set',
+        moonCulm: 'Transit (Max. Alt.)',
+        moonDist: 'Distance / App. Diameter',
+        nextPhases: 'Next Major Phases',
+        secAltChart: '24-Hour Altitude Profile (12:00 – 12:00)',
+        sunAndMoon: 'Sun & Moon',
+        sun: 'Sun',
+        moon: 'Moon',
+        legCivil: 'Civil (−6°)',
+        legNaut: 'Nautical (−12°)',
+        legAstro: 'Astron. (−18°)',
+        legMoonless: 'Moonless',
+        secAnnual: 'Annual Cycle & Solar Geometry',
+        deltaPrev: 'Change vs. Previous Night',
+        deltaNext: 'Change vs. Next Night',
+        minSunAlt: 'Minimum Solar Altitude',
+        whiteNights: 'White Nights (−18°)',
+        yearCurveHeading: 'Annual Night Duration Curve',
+        legAstroYear: 'Astronomical Night (< −18°)',
+        legNautYear: 'Nautical Night (< −12°)',
+        legSelDate: 'Selected Date',
+        secForecast: '14-Day Forecast · Moonless Night Hours',
+        clickRowHint: 'Click row for daily view',
+        colNight: 'Night',
+        colMoon: 'Moon',
+        colAstroNight: 'Astron. Night',
+        colMoonlessWin: 'Moonless Window',
+        colDuration: 'Duration',
+        forecastNote: 'Purely calendrical calculation (Sun < −18° and Moon below horizon). No weather data.',
+        footerMethod: 'All values are computed locally in the browser using simplified astronomical ephemerides (typical accuracy: a few minutes).',
+        nightPrefix: 'Night',
+        currentNight: 'Current night',
+        forecastArchive: 'Forecast / Archive',
+        yearPrefix: 'Year',
+        notReached: 'Not reached',
+        continuous24h: 'Continuous (24 h)',
+        noneFem: 'None',
+        noneNeut: 'None',
+        minLabel: 'min.',
+        illuminated: 'illuminated',
+        outsideWindow: 'outside 12–12 window',
+        timeSuffix: '',
+        dayUnit: 'd',
+        summerGap: '0 min (summer gap)',
+        polarNight: '0 min (polar night)',
+        wnActive: 'Active',
+        wnActiveReturn: 'Active · −18° returns',
+        wnInPrefix: 'in',
+        wnNone: 'None (< 48.6° lat.)',
+        noCityFound: 'No matching place in offline list – enter coordinates directly on the right.',
+        invalidCoord: 'Format not recognized. Example: 51.627, 6.197 or 28.76° N, 17.89° W',
+        nearPrefix: 'Near',
+        directlyAt: 'At',
+        nearestPlace: 'Nearest place:',
+        ofWord: 'of',
+        tzLabel: 'Time zone',
+        geoTzNote: 'geogr. zone time',
+        offlineCount: 'places available offline',
+        locationLabel: 'Location',
+        skyDay: 'Day',
+        skyCivil: 'Civil Twilight',
+        skyNaut: 'Nautical Twilight',
+        skyAstro: 'Astron. Twilight',
+        skyNight: 'Astron. Night',
+        phaseNew: 'New Moon',
+        phaseFirst: 'First Quarter',
+        phaseFull: 'Full Moon',
+        phaseLast: 'Last Quarter',
+        phaseWaxCres: 'Waxing Crescent',
+        phaseWaxGib: 'Waxing Gibbous',
+        phaseWanGib: 'Waning Gibbous',
+        phaseWanCres: 'Waning Crescent',
+        seasonSpring: 'Vernal Equinox',
+        seasonSummer: 'Summer Solstice',
+        seasonAutumn: 'Autumnal Equinox',
+        seasonWinter: 'Winter Solstice',
+        months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        compass: ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'],
+        eastLetter: 'E',
+        decSep: '.'
+      }
+    };
+
+    // Offline-Datenbank: [Name DE, Region/Land, Breite, Länge, IANA-Zeitzone, optional Name EN]
     const CITIES = [
       // Niederrhein & NRW
       ['Weeze', 'DE', 51.627, 6.197, 'Europe/Berlin'],
@@ -716,7 +973,7 @@
       ['Krefeld', 'DE', 51.339, 6.585, 'Europe/Berlin'],
       ['Duisburg', 'DE', 51.434, 6.762, 'Europe/Berlin'],
       ['Düsseldorf', 'DE', 51.228, 6.773, 'Europe/Berlin'],
-      ['Köln', 'DE', 50.938, 6.960, 'Europe/Berlin'],
+      ['Köln', 'DE', 50.938, 6.960, 'Europe/Berlin', 'Cologne'],
       ['Bonn', 'DE', 50.737, 7.098, 'Europe/Berlin'],
       ['Aachen', 'DE', 50.775, 6.084, 'Europe/Berlin'],
       ['Essen', 'DE', 51.456, 7.012, 'Europe/Berlin'],
@@ -730,13 +987,13 @@
       // Deutschland & Sternenparks
       ['Berlin', 'DE', 52.520, 13.405, 'Europe/Berlin'],
       ['Hamburg', 'DE', 53.551, 9.994, 'Europe/Berlin'],
-      ['München', 'DE', 48.135, 11.582, 'Europe/Berlin'],
-      ['Frankfurt am Main', 'DE', 50.111, 8.682, 'Europe/Berlin'],
+      ['München', 'DE', 48.135, 11.582, 'Europe/Berlin', 'Munich'],
+      ['Frankfurt am Main', 'DE', 50.111, 8.682, 'Europe/Berlin', 'Frankfurt'],
       ['Stuttgart', 'DE', 48.776, 9.183, 'Europe/Berlin'],
       ['Leipzig', 'DE', 51.340, 12.373, 'Europe/Berlin'],
       ['Dresden', 'DE', 51.050, 13.737, 'Europe/Berlin'],
-      ['Hannover', 'DE', 52.376, 9.732, 'Europe/Berlin'],
-      ['Nürnberg', 'DE', 49.452, 11.077, 'Europe/Berlin'],
+      ['Hannover', 'DE', 52.376, 9.732, 'Europe/Berlin', 'Hanover'],
+      ['Nürnberg', 'DE', 49.452, 11.077, 'Europe/Berlin', 'Nuremberg'],
       ['Bremen', 'DE', 53.079, 8.802, 'Europe/Berlin'],
       ['Kiel', 'DE', 54.323, 10.123, 'Europe/Berlin'],
       ['Rostock', 'DE', 54.092, 12.099, 'Europe/Berlin'],
@@ -749,9 +1006,9 @@
       ['Garmisch-Partenkirchen', 'DE', 47.492, 11.095, 'Europe/Berlin'],
       ['Sylt (Westerland)', 'DE', 54.908, 8.308, 'Europe/Berlin'],
       ['Rügen (Binz)', 'DE', 54.401, 13.611, 'Europe/Berlin'],
-      ['Sternenpark Westhavelland (Gülpe)', 'DE', 52.737, 12.222, 'Europe/Berlin'],
-      ['Sternenpark Rhön (Wasserkuppe)', 'DE', 50.498, 9.938, 'Europe/Berlin'],
-      ['Sternenpark Eifel (Vogelsang)', 'DE', 50.585, 6.447, 'Europe/Berlin'],
+      ['Sternenpark Westhavelland (Gülpe)', 'DE', 52.737, 12.222, 'Europe/Berlin', 'Westhavelland Dark Sky Park'],
+      ['Sternenpark Rhön (Wasserkuppe)', 'DE', 50.498, 9.938, 'Europe/Berlin', 'Rhön Dark Sky Park'],
+      ['Sternenpark Eifel (Vogelsang)', 'DE', 50.585, 6.447, 'Europe/Berlin', 'Eifel Dark Sky Park'],
       ['Winklmoosalm', 'DE', 47.661, 12.583, 'Europe/Berlin'],
       // Nachbarländer & Europa
       ['Nijmegen', 'NL', 51.843, 5.853, 'Europe/Amsterdam'],
@@ -760,50 +1017,50 @@
       ['Amsterdam', 'NL', 52.368, 4.904, 'Europe/Amsterdam'],
       ['Utrecht', 'NL', 52.091, 5.121, 'Europe/Amsterdam'],
       ['Rotterdam', 'NL', 51.924, 4.478, 'Europe/Amsterdam'],
-      ['Brüssel', 'BE', 50.850, 4.352, 'Europe/Brussels'],
-      ['Antwerpen', 'BE', 51.219, 4.402, 'Europe/Brussels'],
-      ['Luxemburg', 'LU', 49.612, 6.132, 'Europe/Luxembourg'],
+      ['Brüssel', 'BE', 50.850, 4.352, 'Europe/Brussels', 'Brussels'],
+      ['Antwerpen', 'BE', 51.219, 4.402, 'Europe/Brussels', 'Antwerp'],
+      ['Luxemburg', 'LU', 49.612, 6.132, 'Europe/Luxembourg', 'Luxembourg'],
       ['Paris', 'FR', 48.857, 2.352, 'Europe/Paris'],
-      ['Straßburg', 'FR', 48.573, 7.752, 'Europe/Paris'],
+      ['Straßburg', 'FR', 48.573, 7.752, 'Europe/Paris', 'Strasbourg'],
       ['Lyon', 'FR', 45.764, 4.836, 'Europe/Paris'],
       ['Marseille', 'FR', 43.296, 5.370, 'Europe/Paris'],
       ['Pic du Midi', 'FR', 42.936, 0.143, 'Europe/Paris'],
       ['London', 'UK', 51.507, -0.128, 'Europe/London'],
       ['Edinburgh', 'UK', 55.953, -3.188, 'Europe/London'],
       ['Dublin', 'IE', 53.350, -6.260, 'Europe/Dublin'],
-      ['Zürich', 'CH', 47.377, 8.542, 'Europe/Zurich'],
+      ['Zürich', 'CH', 47.377, 8.542, 'Europe/Zurich', 'Zurich'],
       ['Bern', 'CH', 46.948, 7.447, 'Europe/Zurich'],
-      ['Genf', 'CH', 46.204, 6.143, 'Europe/Zurich'],
+      ['Genf', 'CH', 46.204, 6.143, 'Europe/Zurich', 'Geneva'],
       ['Basel', 'CH', 47.559, 7.589, 'Europe/Zurich'],
-      ['Wien', 'AT', 48.208, 16.374, 'Europe/Vienna'],
+      ['Wien', 'AT', 48.208, 16.374, 'Europe/Vienna', 'Vienna'],
       ['Graz', 'AT', 47.071, 15.440, 'Europe/Vienna'],
       ['Innsbruck', 'AT', 47.269, 11.404, 'Europe/Vienna'],
       ['Salzburg', 'AT', 47.809, 13.055, 'Europe/Vienna'],
-      ['Prag', 'CZ', 50.075, 14.438, 'Europe/Prague'],
-      ['Warschau', 'PL', 52.230, 21.012, 'Europe/Warsaw'],
-      ['Danzig', 'PL', 54.352, 18.647, 'Europe/Warsaw'],
-      ['Kopenhagen', 'DK', 55.676, 12.568, 'Europe/Copenhagen'],
+      ['Prag', 'CZ', 50.075, 14.438, 'Europe/Prague', 'Prague'],
+      ['Warschau', 'PL', 52.230, 21.012, 'Europe/Warsaw', 'Warsaw'],
+      ['Danzig', 'PL', 54.352, 18.647, 'Europe/Warsaw', 'Gdansk'],
+      ['Kopenhagen', 'DK', 55.676, 12.568, 'Europe/Copenhagen', 'Copenhagen'],
       ['Stockholm', 'SE', 59.329, 18.069, 'Europe/Stockholm'],
       ['Oslo', 'NO', 59.914, 10.752, 'Europe/Oslo'],
       ['Tromsø', 'NO', 69.649, 18.955, 'Europe/Oslo'],
       ['Helsinki', 'FI', 60.170, 24.938, 'Europe/Helsinki'],
       ['Reykjavík', 'IS', 64.147, -21.943, 'Atlantic/Reykjavik'],
-      ['Rom', 'IT', 41.903, 12.496, 'Europe/Rome'],
-      ['Mailand', 'IT', 45.464, 9.190, 'Europe/Rome'],
-      ['Venedig', 'IT', 45.441, 12.316, 'Europe/Rome'],
-      ['Neapel', 'IT', 40.852, 14.268, 'Europe/Rome'],
+      ['Rom', 'IT', 41.903, 12.496, 'Europe/Rome', 'Rome'],
+      ['Mailand', 'IT', 45.464, 9.190, 'Europe/Rome', 'Milan'],
+      ['Venedig', 'IT', 45.441, 12.316, 'Europe/Rome', 'Venice'],
+      ['Neapel', 'IT', 40.852, 14.268, 'Europe/Rome', 'Naples'],
       ['Madrid', 'ES', 40.417, -3.704, 'Europe/Madrid'],
       ['Barcelona', 'ES', 41.387, 2.170, 'Europe/Madrid'],
-      ['Sevilla', 'ES', 37.389, -5.984, 'Europe/Madrid'],
-      ['Lissabon', 'PT', 38.722, -9.139, 'Europe/Lisbon'],
-      ['Athen', 'GR', 37.984, 23.728, 'Europe/Athens'],
+      ['Sevilla', 'ES', 37.389, -5.984, 'Europe/Madrid', 'Seville'],
+      ['Lissabon', 'PT', 38.722, -9.139, 'Europe/Lisbon', 'Lisbon'],
+      ['Athen', 'GR', 37.984, 23.728, 'Europe/Athens', 'Athens'],
       ['Budapest', 'HU', 47.498, 19.040, 'Europe/Budapest'],
       ['Zagreb', 'HR', 45.815, 15.982, 'Europe/Zagreb'],
-      ['Bukarest', 'RO', 44.427, 26.103, 'Europe/Bucharest'],
+      ['Bukarest', 'RO', 44.427, 26.103, 'Europe/Bucharest', 'Bucharest'],
       ['Istanbul', 'TR', 41.008, 28.978, 'Europe/Istanbul'],
       // Bekannte Astro- & Dark-Sky-Standorte weltweit
       ['La Palma (Roque de los Muchachos)', 'ES', 28.760, -17.892, 'Atlantic/Canary'],
-      ['Teneriffa (Teide)', 'ES', 28.300, -16.510, 'Atlantic/Canary'],
+      ['Teneriffa (Teide)', 'ES', 28.300, -16.510, 'Atlantic/Canary', 'Tenerife (Teide)'],
       ['Fuerteventura', 'ES', 28.359, -14.054, 'Atlantic/Canary'],
       ['Hakos / Khomas (Astrofarm)', 'NA', -23.236, 16.362, 'Africa/Windhoek'],
       ['Windhoek', 'NA', -22.561, 17.066, 'Africa/Windhoek'],
@@ -824,43 +1081,57 @@
       ['Anchorage', 'US', 61.218, -149.900, 'America/Anchorage'],
       ['Honolulu', 'US', 21.307, -157.858, 'Pacific/Honolulu'],
       ['Toronto', 'CA', 43.653, -79.383, 'America/Toronto'],
-      ['Mexiko-Stadt', 'MX', 19.433, -99.133, 'America/Mexico_City'],
+      ['Mexiko-Stadt', 'MX', 19.433, -99.133, 'America/Mexico_City', 'Mexico City'],
       ['Bogotá', 'CO', 4.711, -74.072, 'America/Bogota'],
       ['Lima', 'PE', -12.046, -77.043, 'America/Lima'],
       ['Santiago de Chile', 'CL', -33.449, -70.669, 'America/Santiago'],
       ['Buenos Aires', 'AR', -34.604, -58.382, 'America/Argentina/Buenos_Aires'],
       ['São Paulo', 'BR', -23.551, -46.633, 'America/Sao_Paulo'],
       ['Rio de Janeiro', 'BR', -22.907, -43.173, 'America/Sao_Paulo'],
-      ['Kapstadt', 'ZA', -33.925, 18.424, 'Africa/Johannesburg'],
+      ['Kapstadt', 'ZA', -33.925, 18.424, 'Africa/Johannesburg', 'Cape Town'],
       ['Johannesburg', 'ZA', -26.204, 28.047, 'Africa/Johannesburg'],
-      ['Kairo', 'EG', 30.044, 31.236, 'Africa/Cairo'],
+      ['Kairo', 'EG', 30.044, 31.236, 'Africa/Cairo', 'Cairo'],
       ['Nairobi', 'KE', -1.292, 36.822, 'Africa/Nairobi'],
       ['Dubai', 'AE', 25.205, 55.271, 'Asia/Dubai'],
       ['Mumbai', 'IN', 19.076, 72.878, 'Asia/Kolkata'],
-      ['Neu-Delhi', 'IN', 28.614, 77.209, 'Asia/Kolkata'],
+      ['Neu-Delhi', 'IN', 28.614, 77.209, 'Asia/Kolkata', 'New Delhi'],
       ['Bangkok', 'TH', 13.756, 100.502, 'Asia/Bangkok'],
-      ['Singapur', 'SG', 1.352, 103.820, 'Asia/Singapore'],
-      ['Hongkong', 'HK', 22.319, 114.169, 'Asia/Hong_Kong'],
-      ['Peking', 'CN', 39.904, 116.407, 'Asia/Shanghai'],
+      ['Singapur', 'SG', 1.352, 103.820, 'Asia/Singapore', 'Singapore'],
+      ['Hongkong', 'HK', 22.319, 114.169, 'Asia/Hong_Kong', 'Hong Kong'],
+      ['Peking', 'CN', 39.904, 116.407, 'Asia/Shanghai', 'Beijing'],
       ['Shanghai', 'CN', 31.230, 121.474, 'Asia/Shanghai'],
       ['Seoul', 'KR', 37.567, 126.978, 'Asia/Seoul'],
-      ['Tokio', 'JP', 35.676, 139.650, 'Asia/Tokyo'],
+      ['Tokio', 'JP', 35.676, 139.650, 'Asia/Tokyo', 'Tokyo'],
       ['Sydney', 'AU', -33.869, 151.209, 'Australia/Sydney'],
       ['Melbourne', 'AU', -37.814, 144.963, 'Australia/Melbourne'],
       ['Auckland', 'NZ', -36.851, 174.764, 'Pacific/Auckland']
-    ].map(([name, region, lat, lon, tz]) => ({ name, region, lat, lon, tz }));
+    ].map(([name, region, lat, lon, tz, enName]) => ({ name, enName: enName || name, region, lat, lon, tz }));
 
-    const DEFAULT_LOC = { ...CITIES[0], custom: false, nearestNote: '' };
+    const DEFAULT_LOC = { ...CITIES[0], custom: false, nearest: null };
 
+    let currentLang = loadSavedLang();
     let currentLoc = loadSavedLocation();
     let selectedDateStr = null;
     let cachedNightKey = null;
     let cachedNight = null;
     let lastChartMinute = -1;
 
+    const L = () => I18N[currentLang];
     const norm360 = x => ((x % 360) + 360) % 360;
     const norm180 = x => ((x + 540) % 360) - 180;
     const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+    function loadSavedLang() {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === 'en' || saved === 'de') return saved;
+      } catch {}
+      return 'de';
+    }
+
+    function saveLang(lang) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch {}
+    }
 
     function normSearch(str) {
       return str.toLowerCase()
@@ -869,8 +1140,9 @@
     }
 
     function fmtCoordPair(lat, lon, decimals = 2) {
-      const latS = `${Math.abs(lat).toFixed(decimals).replace('.', ',')}° ${lat >= 0 ? 'N' : 'S'}`;
-      const lonS = `${Math.abs(lon).toFixed(decimals).replace('.', ',')}° ${lon >= 0 ? 'O' : 'W'}`;
+      const sep = L().decSep;
+      const latS = `${Math.abs(lat).toFixed(decimals).replace('.', sep)}° ${lat >= 0 ? 'N' : 'S'}`;
+      const lonS = `${Math.abs(lon).toFixed(decimals).replace('.', sep)}° ${lon >= 0 ? L().eastLetter : 'W'}`;
       return `${latS}, ${lonS}`;
     }
 
@@ -891,8 +1163,7 @@
     }
 
     function azToCompass(az) {
-      const dirs = ['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'];
-      return dirs[Math.round(norm360(az) / 22.5) % 16];
+      return L().compass[Math.round(norm360(az) / 22.5) % 16];
     }
 
     function findNearestCity(lat, lon) {
@@ -908,15 +1179,41 @@
       return {
         city: best,
         distKm: bestDist,
-        compass: azToCompass(bearingDeg(best.lat, best.lon, lat, lon))
+        bearing: bearingDeg(best.lat, best.lon, lat, lon)
       };
+    }
+
+    function cityDisplayName(c) {
+      if (!c) return '';
+      return currentLang === 'en' ? (c.enName || c.name) : c.name;
+    }
+
+    function getLocDisplayName(loc = currentLoc) {
+      if (!loc.custom) return cityDisplayName(loc);
+      if (loc.nearest) {
+        const refName = currentLang === 'en' ? (loc.nearest.enName || loc.nearest.name) : loc.nearest.name;
+        if (loc.nearest.distKm <= 3) return refName;
+        if (loc.nearest.distKm <= 220) return `${L().nearPrefix} ${refName}`;
+      }
+      return fmtCoordPair(loc.lat, loc.lon, 2);
+    }
+
+    function getLocNearestNote(loc = currentLoc) {
+      if (!loc.custom) return '';
+      if (!loc.nearest) return loc.nearestNote || '';
+      const n = loc.nearest;
+      const refName = currentLang === 'en' ? (n.enName || n.name) : n.name;
+      const dir = azToCompass(n.bearing);
+      const distStr = Math.round(n.distKm).toLocaleString(L().locale);
+      if (n.distKm <= 3) return `${L().directlyAt} ${refName} (${n.region})`;
+      if (n.distKm <= 220) return `~${distStr} km ${dir} ${L().ofWord} ${refName} (${n.region})`;
+      return `${L().nearestPlace} ~${distStr} km ${dir} ${L().ofWord} ${refName} (${n.region})`;
     }
 
     function parseCoordinates(raw) {
       const s = raw.trim();
       if (!s) return null;
 
-      // Mit Himmelsrichtungen (z. B. 51.63° N, 6.20° O oder 28,76 N 17,89 W)
       let m = s.match(/^([+-]?\d+(?:[.,]\d+)?)\s*°?\s*([NSns])\s*[,;\s]+\s*([+-]?\d+(?:[.,]\d+)?)\s*°?\s*([EOWOeowo])$/);
       if (m) {
         let lat = parseFloat(m[1].replace(',', '.'));
@@ -929,16 +1226,9 @@
         return null;
       }
 
-      // Zwei Zahlen mit Punkt-Dezimalen und Komma/Semikolon getrennt (z. B. 51.627, 6.197)
       m = s.match(/^([+-]?\d+(?:\.\d+)?)\s*°?\s*[,;]\s*([+-]?\d+(?:\.\d+)?)\s*°?$/);
-      if (!m) {
-        // Zwei Zahlen mit deutschem Komma durch Komma getrennt (z. B. 51,627, 6,197)
-        m = s.match(/^([+-]?\d+,\d+)\s*°?\s*[,;]\s*([+-]?\d+,\d+)\s*°?$/);
-      }
-      if (!m) {
-        // Zwei Zahlen getrennt durch Leerzeichen oder Semikolon (z. B. 51,627 6,197)
-        m = s.match(/^([+-]?\d+(?:[.,]\d+)?)\s*°?\s*(?:;\s*|\s+)([+-]?\d+(?:[.,]\d+)?)\s*°?$/);
-      }
+      if (!m) m = s.match(/^([+-]?\d+,\d+)\s*°?\s*[,;]\s*([+-]?\d+,\d+)\s*°?$/);
+      if (!m) m = s.match(/^([+-]?\d+(?:[.,]\d+)?)\s*°?\s*(?:;\s*|\s+)([+-]?\d+(?:[.,]\d+)?)\s*°?$/);
       if (m) {
         const lat = parseFloat(m[1].replace(',', '.'));
         const lon = parseFloat(m[2].replace(',', '.'));
@@ -955,6 +1245,20 @@
         if (!raw) return { ...DEFAULT_LOC };
         const obj = JSON.parse(raw);
         if (obj && typeof obj.lat === 'number' && typeof obj.lon === 'number' && obj.name) {
+          if (!obj.custom) {
+            const match = CITIES.find(c => c.name === obj.name);
+            if (match) return { ...match, custom: false, nearest: null };
+          }
+          if (obj.custom && !obj.nearest) {
+            const n = findNearestCity(obj.lat, obj.lon);
+            obj.nearest = {
+              name: n.city.name,
+              enName: n.city.enName,
+              region: n.city.region,
+              distKm: n.distKm,
+              bearing: n.bearing
+            };
+          }
           return obj;
         }
       } catch {}
@@ -971,7 +1275,7 @@
       } catch {}
     }
 
-    // --- Zeitzonen-Hilfsfunktionen (IANA oder fester geografischer Offset in Minuten) ---
+    // --- Zeitzonen-Hilfsfunktionen ---
     function getZoneParts(utcMs, tz = currentLoc.tz) {
       if (typeof tz === 'number') {
         const d = new Date(utcMs + tz * 60000);
@@ -1012,7 +1316,7 @@
         return `UTC${sign}${Number.isInteger(h) ? h : h.toFixed(1)}`;
       }
       try {
-        const parts = new Intl.DateTimeFormat('de-DE', {
+        const parts = new Intl.DateTimeFormat(L().locale, {
           timeZone: tz,
           timeZoneName: 'short'
         }).formatToParts(new Date(utcMs));
@@ -1025,17 +1329,18 @@
 
     function getTzDisplayLabel(tz = currentLoc.tz) {
       if (typeof tz === 'number') {
-        return `${getTzShortName(Date.now(), tz)} (geogr. Zonenzeit)`;
+        return `${getTzShortName(Date.now(), tz)} (${L().geoTzNote})`;
       }
       return tz;
     }
 
     function formatInZone(utcMs, options, tz = currentLoc.tz) {
+      const opts = { ...options, hourCycle: 'h23' };
       if (typeof tz === 'number') {
-        return new Intl.DateTimeFormat('de-DE', { ...options, timeZone: 'UTC' })
+        return new Intl.DateTimeFormat(L().locale, { ...opts, timeZone: 'UTC' })
           .format(new Date(utcMs + tz * 60000));
       }
-      return new Intl.DateTimeFormat('de-DE', { ...options, timeZone: tz })
+      return new Intl.DateTimeFormat(L().locale, { ...opts, timeZone: tz })
         .format(new Date(utcMs));
     }
 
@@ -1080,13 +1385,25 @@
       formatInZone(ms, { hour: '2-digit', minute: '2-digit', ...(withSec ? { second: '2-digit' } : {}) });
 
     const fmtDateLong = ms =>
-      formatInZone(ms, { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+      formatInZone(ms, currentLang === 'en'
+        ? { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }
+        : { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
 
     const fmtDateShort = ms =>
-      formatInZone(ms, { day: '2-digit', month: '2-digit' });
+      formatInZone(ms, currentLang === 'en'
+        ? { day: '2-digit', month: 'short' }
+        : { day: '2-digit', month: '2-digit' });
 
     const fmtDateTimeShort = ms =>
-      formatInZone(ms, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+      formatInZone(ms, currentLang === 'en'
+        ? { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }
+        : { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + L().timeSuffix;
+
+    function fmtDayMonthFromStr(dStr) {
+      const p = parseDateStr(dStr);
+      if (currentLang === 'en') return `${String(p.d).padStart(2, '0')} ${L().months[p.m - 1]}`;
+      return `${String(p.d).padStart(2, '0')}.${String(p.m).padStart(2, '0')}.`;
+    }
 
     function fmtUtc(ms) {
       const d = new Date(ms);
@@ -1358,7 +1675,6 @@
       const astro = analyzeThreshold(samples, 'sunAlt', sunAltAt, -18, start, end);
       const moonHor = analyzeThreshold(samples, 'moonAlt', moonAltAt, -0.57, start, end);
 
-      // Solar Nadir (Mitte der Nacht)
       let minIdx = 0;
       for (let i = 1; i < samples.length; i++) {
         if (samples[i].sunAlt < samples[minIdx].sunAlt) minIdx = i;
@@ -1370,7 +1686,6 @@
         false
       );
 
-      // Mond-Kulmination im 24h-Fenster
       let moonCulm = null;
       let bestMoonAlt = -999;
       for (let i = 1; i < samples.length - 1; i++) {
@@ -1444,24 +1759,24 @@
     }
 
     function skyPhaseLabel(alt) {
-      if (alt >= -0.833) return 'Tag';
-      if (alt >= -6) return 'Zivile Dämmerung';
-      if (alt >= -12) return 'Nautische Dämmerung';
-      if (alt >= -18) return 'Astron. Dämmerung';
-      return 'Astron. Nacht';
+      if (alt >= -0.833) return L().skyDay;
+      if (alt >= -6) return L().skyCivil;
+      if (alt >= -12) return L().skyNaut;
+      if (alt >= -18) return L().skyAstro;
+      return L().skyNight;
     }
 
     function moonPhaseName(pct, eclElong) {
-      if (pct < 2) return 'Neumond';
-      if (pct > 98) return 'Vollmond';
+      if (pct < 2) return L().phaseNew;
+      if (pct > 98) return L().phaseFull;
       if (eclElong < 180) {
-        if (pct < 45) return 'Zunehmende Sichel';
-        if (pct > 55) return 'Zunehmender Mond';
-        return 'Erstes Viertel';
+        if (pct < 45) return L().phaseWaxCres;
+        if (pct > 55) return L().phaseWaxGib;
+        return L().phaseFirst;
       }
-      if (pct > 55) return 'Abnehmender Mond';
-      if (pct < 45) return 'Abnehmende Sichel';
-      return 'Letztes Viertel';
+      if (pct > 55) return L().phaseWanGib;
+      if (pct < 45) return L().phaseWanCres;
+      return L().phaseLast;
     }
 
     function drawMoonIcon(eclElong) {
@@ -1478,7 +1793,6 @@
       }
       const el = document.getElementById('moon-lit');
       el.setAttribute('d', d);
-      // Auf der Südhalbkugel steht die beleuchtete Seite gespiegelt
       if (currentLoc.lat < 0) {
         el.setAttribute('transform', 'translate(46,0) scale(-1,1)');
       } else {
@@ -1536,7 +1850,6 @@
       drawIntervals(night.nautIntervals, '#0d0d0b');
       drawIntervals(night.astroIntervals, '#070707');
 
-      // Mondfreier Balken unten
       for (const [rs, re] of night.darkRanges) {
         g.appendChild(makeSvgEl('rect', {
           x: xOf(rs).toFixed(1), y: padT + plotH - 4,
@@ -1545,7 +1858,6 @@
         }));
       }
 
-      // Horizontale Hilfslinien (inkl. 0°-Horizont über den Dämmerungsbändern)
       const ticks = [-18, -12, -6, 0, 30, 60];
       if (maxAlt >= 85) ticks.push(90);
       for (const a of ticks) {
@@ -1567,7 +1879,6 @@
         }
       }
 
-      // Vertikale Stundenmarken (alle 3 Stunden)
       for (let h = 0; h <= 25; h += 3) {
         const t = night.start + h * 3600000;
         if (t > night.end + 60000) break;
@@ -1578,7 +1889,6 @@
         }, fmtTime(t).slice(0, 2)));
       }
 
-      // Nachtmitte-Linie
       const xm = xOf(night.solarMidnight);
       g.appendChild(makeSvgEl('line', {
         x1: xm, x2: xm, y1: padT, y2: padT + plotH,
@@ -1627,7 +1937,7 @@
         }, `${h}h`));
       }
 
-      const months = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+      const months = L().months;
       for (let m = 0; m < 12; m++) {
         const prefix = `-${String(m + 1).padStart(2, '0')}-01`;
         const idx = yearCurve.findIndex(d => d.dateStr.endsWith(prefix));
@@ -1640,7 +1950,6 @@
         }
       }
 
-      // Alle zusammenhängenden Sommerloch-Bereiche (auch über Jahreswechsel auf Südhalbkugel) markieren
       let spanStart = null;
       for (let i = 0; i <= n; i++) {
         const isWn = i < n && yearCurve[i].astroH === 0;
@@ -1674,25 +1983,46 @@
       svg.appendChild(makeSvgEl('rect', { x: padL, y: padT, width: plotW, height: plotH, fill: 'none', stroke: '#232320', 'stroke-width': 1 }));
     }
 
+    function applyStaticTranslations() {
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-lang-ind]').forEach(el => {
+        el.classList.toggle('active', el.dataset.langInd === currentLang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (L()[key] != null) el.textContent = L()[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (L()[key] != null) el.placeholder = L()[key];
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.dataset.i18nTitle;
+        if (L()[key] != null) el.title = L()[key];
+      });
+    }
+
     function updateLocationLabels() {
+      const dispName = getLocDisplayName();
       const coordStr = fmtCoordPair(currentLoc.lat, currentLoc.lon, 2);
-      const latOnly = `${Math.abs(currentLoc.lat).toFixed(2).replace('.', ',')}° ${currentLoc.lat >= 0 ? 'N' : 'S'}`;
+      const latOnly = `${Math.abs(currentLoc.lat).toFixed(2).replace('.', L().decSep)}° ${currentLoc.lat >= 0 ? 'N' : 'S'}`;
       const isDefault = !currentLoc.custom && currentLoc.name === DEFAULT_LOC.name;
 
-      document.title = `Ephemeriden · ${currentLoc.name} – Niklas Gelda`;
-      document.getElementById('page-title').textContent = `Ephemeriden · ${currentLoc.name}`;
-      document.getElementById('top-loc-btn').textContent = `${currentLoc.name} (${coordStr}) · Standort ▾`;
-      document.getElementById('year-chart-heading').textContent = `Jahreskurve der Nachtdauer (${currentLoc.name}, ${latOnly})`;
+      document.title = `${L().ephemeris} · ${dispName} – Niklas Gelda`;
+      document.getElementById('page-title').textContent = `${L().ephemeris} · ${dispName}`;
+      document.getElementById('top-loc-btn').textContent = `${dispName} (${coordStr}) · ${L().locationBtn}`;
+      document.getElementById('year-chart-heading').textContent = `${L().yearCurveHeading} (${dispName}, ${latOnly})`;
       document.getElementById('footer-loc').textContent =
-        `Standort: ${currentLoc.name} (${coordStr}) · Zeitzone: ${getTzDisplayLabel()}`;
+        `${L().locationLabel}: ${dispName} (${coordStr}) · ${L().tzLabel}: ${getTzDisplayLabel()}`;
       document.getElementById('loc-coord-input').value =
         `${currentLoc.lat.toFixed(3)}, ${currentLoc.lon.toFixed(3)}`;
       document.getElementById('loc-reset-btn').hidden = isDefault;
 
-      const tzInfo = `Zeitzone: ${getTzDisplayLabel()} (${getTzShortName(Date.now())})`;
-      document.getElementById('loc-meta').textContent = currentLoc.nearestNote
-        ? `${currentLoc.nearestNote} · ${tzInfo}`
-        : `${tzInfo} · ${CITIES.length} Orte offline verfügbar`;
+      const tzInfo = `${L().tzLabel}: ${getTzDisplayLabel()} (${getTzShortName(Date.now())})`;
+      const note = getLocNearestNote();
+      document.getElementById('loc-meta').textContent = note
+        ? `${note} · ${tzInfo}`
+        : `${tzInfo} · ${CITIES.length} ${L().offlineCount}`;
     }
 
     function renderLiveTimeBlock(refMs, isLive) {
@@ -1707,34 +2037,37 @@
       lonOffsetMin = ((lonOffsetMin + 720) % 1440 + 1440) % 1440 - 720;
       const totalOffsetMin = lonOffsetMin + sun.eotMin;
 
-      document.getElementById('lbl-local').textContent = `Ortszeit (${tzName})`;
+      document.getElementById('lbl-local').textContent = `${L().localTime} (${tzName})`;
       document.getElementById('val-local').textContent = fmtTime(refMs, isLive);
       document.getElementById('val-date').textContent = fmtDateLong(refMs);
       document.getElementById('val-utc').textContent = isLive ? fmtUtc(refMs) : fmtUtc(refMs).slice(0, 5);
-      document.getElementById('val-mode').textContent = isLive ? 'Live' : 'Stand: Nachtmitte';
+      document.getElementById('val-mode').textContent = isLive ? L().live : L().atMidnight;
       document.getElementById('val-mjd').textContent = `MJD ${(jd - 2400000.5).toFixed(2)}`;
       document.getElementById('val-jd').textContent = `JD ${jd.toFixed(2)}`;
       document.getElementById('val-offset').textContent = fmtSignedMin(totalOffsetMin);
-      document.getElementById('val-eot').textContent = `Länge ${lonOffsetMin >= 0 ? '+' : '−'}${Math.abs(lonOffsetMin).toFixed(1)}m · EoT ${sun.eotMin >= 0 ? '+' : '−'}${Math.abs(sun.eotMin).toFixed(1)}m`;
+      document.getElementById('val-eot').textContent =
+        `${L().lonShort} ${lonOffsetMin >= 0 ? '+' : '−'}${Math.abs(lonOffsetMin).toFixed(1)}m · EoT ${sun.eotMin >= 0 ? '+' : '−'}${Math.abs(sun.eotMin).toFixed(1)}m`;
 
       document.getElementById('sky-status').textContent = skyPhaseLabel(sun.alt);
-      document.getElementById('sun-alt-now').textContent = `Sonne ${sun.alt.toFixed(1)}° · ${azToCompass(sun.az)}`;
+      document.getElementById('sun-alt-now').textContent = `${L().sun} ${sun.alt.toFixed(1)}° · ${azToCompass(sun.az)}`;
       document.getElementById('moon-pos-now').textContent = `${moon.alt.toFixed(1)}° · ${azToCompass(moon.az)}`;
 
       drawMoonIcon(ill.eclElong);
-      document.getElementById('moon-pct').textContent = `${ill.pct.toFixed(1)} % beleuchtet`;
+      document.getElementById('moon-pct').textContent = `${ill.pct.toFixed(1)} % ${L().illuminated}`;
       document.getElementById('moon-phase-name').textContent = moonPhaseName(ill.pct, ill.eclElong);
-      document.getElementById('moon-dist').textContent = `${Math.round(moon.rKm).toLocaleString('de-DE')} km · ${moon.angDiamArcmin.toFixed(1)}′`;
+      document.getElementById('moon-dist').textContent =
+        `${Math.round(moon.rKm).toLocaleString(L().locale)} km · ${moon.angDiamArcmin.toFixed(1)}′`;
     }
 
-    function fmtIntervalList(intervals, fallbackNotReached, fallbackFull) {
-      if (!intervals.length) return fallbackNotReached;
+    function fmtIntervalList(intervals) {
+      if (!intervals.length) return L().notReached;
       const dur = intervals.reduce((acc, [a, b]) => acc + (b - a) / 60000, 0);
-      if (dur >= 1435) return fallbackFull;
+      if (dur >= 1435) return L().continuous24h;
       return intervals.map(([a, b]) => `${fmtTime(a)} – ${fmtTime(b)}`).join(', ');
     }
 
     function renderFullForSelectedDate() {
+      applyStaticTranslations();
       updateLocationLabels();
       const activeStr = getCurrentActiveNightStr();
       const isLive = selectedDateStr === activeStr;
@@ -1750,27 +2083,31 @@
       const { y } = parseDateStr(selectedDateStr);
       const endYear = getZoneParts(night.end).year;
 
+      const endDateWithYear = currentLang === 'en'
+        ? `${fmtDateShort(night.end)} ${endYear}`
+        : `${fmtDateShort(night.end)}${endYear}`;
+
       document.getElementById('night-range-label').textContent =
-        `Nacht ${fmtDateShort(night.start)} → ${fmtDateShort(night.end)}${endYear} · ${isLive ? 'Aktuelle Nacht' : 'Vorausblick / Archiv'}`;
+        `${L().nightPrefix} ${fmtDateShort(night.start)} → ${endDateWithYear} · ${isLive ? L().currentNight : L().forecastArchive}`;
 
       renderLiveTimeBlock(refMs, isLive);
 
-      const singleStr = t => t ? `${fmtTime(t)} Uhr` : '—';
+      const singleStr = t => t ? `${fmtTime(t)}${L().timeSuffix}` : '—';
       document.getElementById('t-sunset').textContent = singleStr(night.sunset);
-      document.getElementById('t-civil').textContent = fmtIntervalList(night.civilIntervals, 'Nicht erreicht', 'Durchgehend (24 h)');
-      document.getElementById('t-naut').textContent = fmtIntervalList(night.nautIntervals, 'Nicht erreicht', 'Durchgehend (24 h)');
-      document.getElementById('t-astro').textContent = fmtIntervalList(night.astroIntervals, 'Nicht erreicht', 'Durchgehend (24 h)');
-      document.getElementById('t-midnight').textContent = `${fmtTime(night.solarMidnight)} Uhr`;
+      document.getElementById('t-civil').textContent = fmtIntervalList(night.civilIntervals);
+      document.getElementById('t-naut').textContent = fmtIntervalList(night.nautIntervals);
+      document.getElementById('t-astro').textContent = fmtIntervalList(night.astroIntervals);
+      document.getElementById('t-midnight').textContent = `${fmtTime(night.solarMidnight)}${L().timeSuffix}`;
       document.getElementById('t-sunrise').textContent = singleStr(night.sunrise);
       document.getElementById('t-night-len').textContent = night.astroMins > 0
         ? fmtDur(night.astroMins)
-        : `Keine (min. ${night.minSunAlt.toFixed(1)}°)`;
+        : `${L().noneFem} (${L().minLabel} ${night.minSunAlt.toFixed(1)}°)`;
 
       if (night.darkRanges.length) {
         const spans = night.darkRanges.map(([a, b]) => `${fmtTime(a)}–${fmtTime(b)}`).join(', ');
         document.getElementById('t-dark-win').textContent = `${spans} (${fmtDur(night.darkMins)})`;
       } else {
-        document.getElementById('t-dark-win').textContent = 'Keines';
+        document.getElementById('t-dark-win').textContent = L().noneNeut;
       }
 
       // Mond-Details
@@ -1779,21 +2116,21 @@
       const prevNew = findMoonPhase(0, refMs, -1);
       const ageDays = prevNew ? (refMs - prevNew) / 86400000 : null;
       document.getElementById('moon-age').textContent =
-        `${ageDays != null ? ageDays.toFixed(1) + ' d' : '—'} · ${illRef.elongSep.toFixed(0)}°`;
+        `${ageDays != null ? ageDays.toFixed(1) + ' ' + L().dayUnit : '—'} · ${illRef.elongSep.toFixed(0)}°`;
 
       const riseTxt = night.moonRises.length ? night.moonRises.map(t => fmtTime(t)).join(', ') : '—';
       const setTxt = night.moonSets.length ? night.moonSets.map(t => fmtTime(t)).join(', ') : '—';
       document.getElementById('moon-riseset').textContent = `${riseTxt} / ${setTxt}`;
 
       document.getElementById('moon-culm').textContent = night.moonCulm
-        ? `${fmtTime(night.moonCulm.t)} Uhr (${night.moonCulm.val.toFixed(1)}°)`
-        : 'außerhalb 12–12 Uhr';
+        ? `${fmtTime(night.moonCulm.t)}${L().timeSuffix} (${night.moonCulm.val.toFixed(1)}°)`
+        : L().outsideWindow;
 
       const phases = [
-        { name: 'Neumond', t: findMoonPhase(0, refMs, 1) },
-        { name: 'Erstes Viertel', t: findMoonPhase(90, refMs, 1) },
-        { name: 'Vollmond', t: findMoonPhase(180, refMs, 1) },
-        { name: 'Letztes Viertel', t: findMoonPhase(270, refMs, 1) }
+        { name: L().phaseNew, t: findMoonPhase(0, refMs, 1) },
+        { name: L().phaseFirst, t: findMoonPhase(90, refMs, 1) },
+        { name: L().phaseFull, t: findMoonPhase(180, refMs, 1) },
+        { name: L().phaseLast, t: findMoonPhase(270, refMs, 1) }
       ].filter(p => p.t).sort((a, b) => a.t - b.t);
 
       const pList = document.getElementById('moon-phases-list');
@@ -1803,7 +2140,7 @@
         const row = document.createElement('div');
         row.className = 'kv-row';
         const dt = document.createElement('dt'); dt.textContent = ph.name;
-        const dd = document.createElement('dd'); dd.textContent = `${fmtDateTimeShort(ph.t)} (${days} d)`;
+        const dd = document.createElement('dd'); dd.textContent = `${fmtDateTimeShort(ph.t)} (${days} ${L().dayUnit})`;
         row.append(dt, dd);
         pList.appendChild(row);
       }
@@ -1811,15 +2148,15 @@
       drawAltChart(night, isLive, Date.now());
       lastChartMinute = Math.floor(Date.now() / 60000);
 
-      // Jahreslauf & Sonnengeometrie (exakte Minuten-Deltas)
-      document.getElementById('year-label').textContent = `Jahr ${y}`;
+      // Jahreslauf & Sonnengeometrie
+      document.getElementById('year-label').textContent = `${L().yearPrefix} ${y}`;
       const prevNight = computeNight(shiftDateStr(selectedDateStr, -1), 6);
       const nextNight = computeNight(shiftDateStr(selectedDateStr, 1), 6);
       const dPrev = night.astroMins - prevNight.astroMins;
       const dNext = nextNight.astroMins - night.astroMins;
       const fmtDelta = (d, otherMins) => {
-        if (night.astroMins === 0 && otherMins === 0) return '0 min (Sommerloch)';
-        if (night.astroMins >= 1439 && otherMins >= 1439) return '0 min (Polarnacht)';
+        if (night.astroMins === 0 && otherMins === 0) return L().summerGap;
+        if (night.astroMins >= 1439 && otherMins >= 1439) return L().polarNight;
         return `${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(1)} min`;
       };
       document.getElementById('delta-prev').textContent = fmtDelta(dPrev, prevNight.astroMins);
@@ -1833,19 +2170,15 @@
       const selIdx = yearCurve.findIndex(d => d.dateStr === selectedDateStr);
       const curCombIdx = prevYrCurve.length + selIdx;
       const wnEl = document.getElementById('white-nights');
-      const fmtDayMonth = dStr => {
-        const p = parseDateStr(dStr);
-        return `${String(p.d).padStart(2, '0')}.${String(p.m).padStart(2, '0')}.`;
-      };
 
       if (selIdx >= 0 && combined[curCombIdx].astroH === 0) {
         let endIdx = curCombIdx;
         while (endIdx < combined.length && combined[endIdx].astroH === 0) endIdx++;
         if (endIdx < combined.length) {
           const diffD = endIdx - curCombIdx;
-          wnEl.textContent = `Aktiv · −18° wieder ab ${fmtDayMonth(combined[endIdx].dateStr)} (${diffD} d)`;
+          wnEl.textContent = `${L().wnActiveReturn} ${fmtDayMonthFromStr(combined[endIdx].dateStr)} (${diffD} ${L().dayUnit})`;
         } else {
-          wnEl.textContent = 'Aktiv';
+          wnEl.textContent = L().wnActive;
         }
       } else if (selIdx >= 0) {
         let startIdx = curCombIdx + 1;
@@ -1856,21 +2189,20 @@
           let lastIdx = startIdx;
           while (lastIdx + 1 < combined.length && combined[lastIdx + 1].astroH === 0) lastIdx++;
           const diffD = startIdx - curCombIdx;
-          wnEl.textContent = `in ${diffD} d (${fmtDayMonth(combined[startIdx].dateStr)}–${fmtDayMonth(combined[lastIdx].dateStr)})`;
+          wnEl.textContent = `${L().wnInPrefix} ${diffD} ${L().dayUnit} (${fmtDayMonthFromStr(combined[startIdx].dateStr)}–${fmtDayMonthFromStr(combined[lastIdx].dateStr)})`;
         } else {
-          wnEl.textContent = 'Keine (< 48,6° Breite)';
+          wnEl.textContent = L().wnNone;
         }
       } else {
         wnEl.textContent = '—';
       }
 
-      // Jahreszeiten (auf Südhalbkugel entsprechend gespiegelt)
       const isSouth = currentLoc.lat < 0;
       const seasons = [
-        { name: isSouth ? 'Herbst-Äquinoktium' : 'Frühlings-Äquinoktium', t: findNextSeason(0, refMs) },
-        { name: isSouth ? 'Wintersonnenwende' : 'Sommersonnenwende', t: findNextSeason(90, refMs) },
-        { name: isSouth ? 'Frühlings-Äquinoktium' : 'Herbst-Äquinoktium', t: findNextSeason(180, refMs) },
-        { name: isSouth ? 'Sommersonnenwende' : 'Wintersonnenwende', t: findNextSeason(270, refMs) }
+        { name: isSouth ? L().seasonAutumn : L().seasonSpring, t: findNextSeason(0, refMs) },
+        { name: isSouth ? L().seasonWinter : L().seasonSummer, t: findNextSeason(90, refMs) },
+        { name: isSouth ? L().seasonSpring : L().seasonAutumn, t: findNextSeason(180, refMs) },
+        { name: isSouth ? L().seasonSummer : L().seasonWinter, t: findNextSeason(270, refMs) }
       ].filter(s => s.t).sort((a, b) => a.t - b.t);
 
       const sList = document.getElementById('seasons-list');
@@ -1880,14 +2212,14 @@
         const row = document.createElement('div');
         row.className = 'kv-row';
         const dt = document.createElement('dt'); dt.textContent = s.name;
-        const dd = document.createElement('dd'); dd.textContent = `${fmtDateShort(s.t)} (${days} d)`;
+        const dd = document.createElement('dd'); dd.textContent = `${fmtDateShort(s.t)} (${days} ${L().dayUnit})`;
         row.append(dt, dd);
         sList.appendChild(row);
       }
 
       drawYearChart(yearCurve, selectedDateStr);
 
-      // 14-Tage-Vorschau (exakt interpoliert)
+      // 14-Tage-Vorschau
       const tbody = document.getElementById('forecast-body');
       tbody.innerHTML = '';
       for (let i = 0; i < 14; i++) {
@@ -1904,7 +2236,9 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        const dayLabel = formatInZone(fn.start, { weekday: 'short', day: '2-digit', month: '2-digit' });
+        const dayLabel = formatInZone(fn.start, currentLang === 'en'
+          ? { weekday: 'short', day: '2-digit', month: 'short' }
+          : { weekday: 'short', day: '2-digit', month: '2-digit' });
         const winTxt = fn.darkRanges.length
           ? fn.darkRanges.map(([a, b]) => `${fmtTime(a)}–${fmtTime(b)}`).join(', ')
           : '—';
@@ -1936,7 +2270,16 @@
       }
     }
 
-    // --- Standort-Auswahl & Offline-Suche (Stadt <-> Koordinaten) ---
+    // --- Sprachumschaltung ---
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'de' ? 'en' : 'de';
+      saveLang(currentLang);
+      renderFullForSelectedDate();
+      const cityVal = document.getElementById('loc-city-input').value;
+      if (cityVal) renderCityResults(cityVal);
+    });
+
+    // --- Standort-Auswahl & Offline-Suche ---
     function applyLocation(loc, closePanel = false) {
       const wasLive = selectedDateStr === getCurrentActiveNightStr();
       currentLoc = loc;
@@ -1958,11 +2301,15 @@
       if (!q) return;
 
       const matches = CITIES.filter(c =>
-        normSearch(c.name).includes(q) || normSearch(c.region) === q
+        normSearch(c.name).includes(q) ||
+        normSearch(c.enName).includes(q) ||
+        normSearch(c.region) === q
       ).sort((a, b) => {
-        const aStarts = normSearch(a.name).startsWith(q) ? 0 : 1;
-        const bStarts = normSearch(b.name).startsWith(q) ? 0 : 1;
-        return aStarts - bStarts || a.name.localeCompare(b.name, 'de');
+        const aName = normSearch(cityDisplayName(a));
+        const bName = normSearch(cityDisplayName(b));
+        const aStarts = (aName.startsWith(q) || normSearch(a.name).startsWith(q) || normSearch(a.enName).startsWith(q)) ? 0 : 1;
+        const bStarts = (bName.startsWith(q) || normSearch(b.name).startsWith(q) || normSearch(b.enName).startsWith(q)) ? 0 : 1;
+        return aStarts - bStarts || cityDisplayName(a).localeCompare(cityDisplayName(b), L().locale);
       }).slice(0, 8);
 
       if (!matches.length) {
@@ -1970,7 +2317,7 @@
         empty.className = 'loc-option';
         empty.style.cursor = 'default';
         empty.style.color = 'var(--muted)';
-        empty.textContent = 'Kein Ort in der Offline-Liste gefunden – rechts direkt Koordinaten eingeben.';
+        empty.textContent = L().noCityFound;
         box.appendChild(empty);
         return;
       }
@@ -1981,7 +2328,7 @@
         btn.className = 'loc-option';
         btn.setAttribute('role', 'option');
         const left = document.createElement('span');
-        left.textContent = `${c.name} · ${c.region}`;
+        left.textContent = `${cityDisplayName(c)} · ${c.region}`;
         const right = document.createElement('span');
         right.className = 'loc-option-sub';
         right.textContent = fmtCoordPair(c.lat, c.lon, 2);
@@ -1989,7 +2336,7 @@
         btn.addEventListener('click', () => {
           document.getElementById('loc-city-input').value = '';
           box.innerHTML = '';
-          applyLocation({ ...c, custom: false, nearestNote: '' }, true);
+          applyLocation({ ...c, custom: false, nearest: null }, true);
         });
         box.appendChild(btn);
       }
@@ -2009,7 +2356,6 @@
 
     cityInput.addEventListener('input', e => {
       const val = e.target.value;
-      // Falls jemand Koordinaten direkt ins Stadtfeld tippt, rechts spiegeln
       const parsed = parseCoordinates(val);
       if (parsed) {
         coordInput.value = `${parsed.lat.toFixed(3)}, ${parsed.lon.toFixed(3)}`;
@@ -2038,37 +2384,30 @@
       const parsed = parseCoordinates(coordInput.value);
       const meta = document.getElementById('loc-meta');
       if (!parsed) {
-        meta.innerHTML = '<span class="warn">Format nicht erkannt. Beispiel: 51.627, 6.197 oder 28.76° N, 17.89° W</span>';
+        meta.innerHTML = `<span class="warn">${L().invalidCoord}</span>`;
         return;
       }
 
       const nearest = findNearestCity(parsed.lat, parsed.lon);
-      let name, tz, nearestNote;
-
-      if (nearest.distKm <= 3) {
-        name = nearest.city.name;
-        tz = nearest.city.tz;
-        nearestNote = `Direkt bei ${nearest.city.name} (${nearest.city.region})`;
-      } else if (nearest.distKm <= 220) {
-        name = `Nahe ${nearest.city.name}`;
-        tz = nearest.city.tz;
-        nearestNote = `~${Math.round(nearest.distKm)} km ${nearest.compass} von ${nearest.city.name} (${nearest.city.region})`;
-      } else {
-        name = fmtCoordPair(parsed.lat, parsed.lon, 2);
-        tz = Math.round(parsed.lon / 15) * 60;
-        nearestNote = `Nächster Ort: ~${Math.round(nearest.distKm).toLocaleString('de-DE')} km ${nearest.compass} von ${nearest.city.name} (${nearest.city.region})`;
-      }
+      const tz = nearest.distKm <= 220 ? nearest.city.tz : Math.round(parsed.lon / 15) * 60;
 
       cityInput.value = '';
       document.getElementById('loc-results').innerHTML = '';
       applyLocation({
-        name,
+        name: nearest.city.name,
+        enName: nearest.city.enName,
         region: nearest.city.region,
         lat: parsed.lat,
         lon: parsed.lon,
         tz,
         custom: true,
-        nearestNote
+        nearest: {
+          name: nearest.city.name,
+          enName: nearest.city.enName,
+          region: nearest.city.region,
+          distKm: nearest.distKm,
+          bearing: nearest.bearing
+        }
       }, false);
     });
 
