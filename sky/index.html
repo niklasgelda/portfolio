@@ -1062,7 +1062,7 @@
         const y = yOf(a);
         const isHoriz = a === 0;
         const isTwi = a < 0;
-        svg.appendChild(makeSvgEl('line', {
+        g.appendChild(makeSvgEl('line', {
           x1: padL, x2: padL + plotW, y1: y, y2: y,
           stroke: isHoriz ? '#45453f' : (isTwi ? '#242420' : '#20201d'),
           'stroke-dasharray': isTwi ? '3,3' : 'none',
